@@ -1,0 +1,8 @@
+'LocalIndex.iterateMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalIndex.InvariantOrder' depends on axioms: [propext, Quot.sound]
+'LocalIndex.iterate_det_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalIndex.power_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalIndex.scalar_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalIndex.valuation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalIndex.remove_gcd' depends on axioms: [propext, Quot.sound]
+'LocalIndex.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]

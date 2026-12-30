@@ -1,0 +1,122 @@
+\section{A tame parameter with prescribed Schur index}\label{s:tame}
+
+We first produce the obstruction before imposing any global monodromy condition. We use the following facts about curves. On passing to a semistable model, the parameter of $H^1$ is the direct sum of the cohomology of the normalized components and the contribution of the dual graph. The latter consists of length-two strings attached to the graph representation. This description is equivariant for descent after a finite extension. See \cite[Theorem 2.7 and Corollaries 2.8--2.9]{BBWZ} for the monodromy description. In particular, at a semistable place there is a rational model. The graph action has an integral lattice, the two ends differ by a Tate twist, and one can choose the map between them to be the identity in corresponding bases. On the unramified part a semisimple operator with rational characteristic polynomial is realized over $\Q$ by copies of the companion matrices of its irreducible factors.
+
+\begin{proposition}\label{prop:prototype}
+For a prime $p$ and $n\ge2$ put $m=p^n-1$. The smooth projective model $C_{p,n}$ of
+\begin{equation}\label{eq:proto}
+                 y^2-y=x^m/p+x^{m-1}
+\end{equation}
+has genus $g_{p,n}$. It is semistable away from $p$ and acquires good reduction tamely at $p$. Its Weil characters are rational. At $p$ it satisfies \eqref{eq:criterion} with $n_p=n$.
+\end{proposition}
+
+\subsection{Reduction of the curve}
+After completing the square the polynomial on the right is
+\[
+ H(x)=1+4x^{m-1}+4x^m/p,\qquad H'(x)=4x^{m-2}(m-1+mx/p).
+\]
+Zero is not a branch point. At the remaining critical point $c=-p(m-1)/m$ the value is $1+4c^{m-1}/m$. For $p=2$ this is positive, since $m$ is odd. For odd $p$ it is $1$ modulo $p$. Thus $H$ is separable. The double cover of the projective line has genus $\lfloor(m-1)/2\rfloor$.
+
+At an odd prime $l\ne p$ the leading coefficient is a unit. Away from zero the reduced derivative has at most one root, and any such root is simple. If $l$ divides $m$ or $m-1$ there is no nonzero critical point. Thus at most one root is double and all others are simple. The reciprocal chart at infinity is smooth, with a simple branch point in odd degree. The fibre is geometrically integral and at worst nodal. Resolving a node of greater thickness preserves semistability. If $p$ is odd, at $2$ the affine equation \eqref{eq:proto} has unit derivative in $y$ modulo two. With $t=1/x$ and $u=t^{m/2}y$ the other chart is
+\[
+                         u^2-t^{m/2}u=1/p+t .
+\]
+Since $m\ge8$, its derivative in $t$ at infinity is a unit. These charts define a finite flat double cover of the projective line, giving good reduction at $2$.
+
+At $p$ take $\pi^m=p$, adjoin the $m$th roots of unity, and substitute $x=\pi X$. The equation and its reduction are
+\begin{equation}\label{eq:special}
+   y^2-y=X^m+\pi^{m-1}X^{m-1},\qquad \bar C:\ X^m=y(y-1).
+\end{equation}
+The partial derivatives give smoothness on the finite chart. When $m$ is even the two points at infinity are distinct. When $m$ is odd the reduced chart there is $u^2-t^{(m+1)/2}u=t$, smooth at $t=0$. Hence $N_V=0$. Inertia acts through the $m$th roots of unity. Choose a geometric Frobenius lift fixing $\pi$ by using the linear disjointness of the totally ramified radical extension and the unramified roots-of-unity extension. The resulting operator on the special fibre is the ordinary geometric Frobenius.
+
+\subsection{The simple constituents}
+Write $T(a)$ for pullback by $X\mapsto aX$, with $a\in\mu_m$. Choose the identification of the tame quotient with these automorphisms once and for all. On cohomology
+\[
+       FT(a)F^{-1}=T(a^{p^{-1}}),\qquad F V_j=V_{pj},
+\]
+where $V_j$ is the space on which $T(a)$ acts by $a^j$ and $p^{-1}$ is read modulo $m$. Every nonidentity automorphism fixes two finite points. In odd degree it also fixes the unique point at infinity. In even degree the number fixed there is $1+a^{m/2}$. Since the automorphisms have order prime to $p$, the fixed points are simple. The trace formula, including the dimension at the identity, now gives
+\begin{equation}\label{eq:lines}
+            H^1(\bar C)=\bigoplus_{\substack{j\bmod m\\2j\ne 0\bmod m}}V_j,
+                \qquad\dim V_j=1 .
+\end{equation}
+Indeed the character is the regular character less the trivial character and, in even degree, less the quadratic character. For $s>0$, the trace of $T(a)F^s$ is an integer by the same formula applied to an automorphism composed with the $p^s$-power morphism, whose differential vanishes.
+
+For $e\mid m$, $e>2$, put
+\[
+  d_e=\ord_e(p),\qquad L_e=\Q(\zeta_e),\qquad
+  B_e=L_e^{\langle p\rangle}.
+\]
+Here $p$ in the exponent denotes $\zeta_e\mapsto\zeta_e^p$. If $j$ has order $e$, then $F^{d_e}$ on $V_j$ is the scalar
+\begin{equation}\label{eq:beta}
+        \beta_j=\frac1m\sum_{a\in\mu_m}a^{-j}\Tr(T(a)F^{d_e})\in L_e.
+\end{equation}
+The equalities $\beta_{pj}=\beta_j$ and $\gamma_c(\beta_j)=\beta_{cj}$ for $\gamma_c(a)=a^c$ show that $\beta_j\in B_e$. The sum over a single $p$-orbit of lines is irreducible. Indeed its inertia lines are distinct and Frobenius permutes them transitively. Its field of rationality is $B_e$, since the inertia characters already detect the stabilizer of the orbit. The scalar for the return map determines the representation on that orbit, by carrying a basis vector round the cycle. All constituents for order $e$ are therefore a single Galois orbit with multiplicity one. This proves rationality of the character on the whole Weil group, including elements of nonpositive degree.
+
+\subsection{One return scalar of valuation one}
+Put $q=p^n$ and use a fixed $p$-adic embedding to identify $\F_q^\times$ with its Teichmüller lifts $\omega(x)=[x]$. Let
+\[
+              b=\lceil p/2\rceil,\qquad j=-b\bmod m .
+\]
+The order $e=m/\gcd(m,b)$ exceeds $p^{n-1}-1$ and is greater than two, so $d_e=n$. For nontrivial multiplicative characters extended by zero, write $J(\chi,\eta)=\sum_y\chi(y)\eta(1-y)$. We obtain
+\begin{equation}\label{eq:jac}
+ \beta_j=-\sum_{y\in\F_q}\omega^{-b}(y(y-1))
+         =-\omega(-1)^{-b}J(\omega^{-b},\omega^{-b}).
+\end{equation}
+In fact the fixed point equation on the nonzero $X$-locus is $aX^q=X$, hence $X^m=a^{-1}$. Each eligible $y$ contributes $m$ points. Projecting as in \eqref{eq:beta} kills the contributions at zero and infinity. Replacing $y(y-1)$ by $-y(1-y)$ accounts for the sign.
+
+We give the valuation calculation explicitly. Choose a primitive $p$th root $\xi$ and write $\lambda=\xi-1$, so that $v_p(\lambda)=1/(p-1)$. For $c=b,2b$ let $s(c)$ be its base-$p$ digit sum and put
+\[
+     G_c=\sum_{x\in\F_q^\times}[x]^{-c}\xi^{\Tr_{\F_q/\F_p}(x)} .
+\]
+Represent traces by integers from $0$ to $p-1$ and expand $(1+\lambda)^{\Tr(x)}$. The constant coefficient vanishes. For $1\le k\le p-1$ the coefficient of $\lambda^k$, reduced modulo $p$ in the unramified ring, is
+\[
+             \sum_{x\ne0} x^{-c}\binom{x+x^p+\cdots+x^{p^{n-1}}}{k}.
+\]
+The polynomial in the binomial has degree at most $(p-1)p^{n-1}<q-1$. Its monomials use each power $p^i$ at most $p-1$ times, so the exponents have no carries. The power sum retains only degree $c$. For $k<s(c)$ the coefficient vanishes modulo $p$. At $k=s(c)$ it is $-1/\prod_i c_i!$, with $c_i$ the digits. In the two cases under consideration $s(c)\le p-1$. Lower positive powers with coefficient divisible by $p$ have $\lambda$-order at least $p$. Consequently
+\[
+       v_p(G_c)=\frac{s(c)}{p-1},\qquad
+       v_p(\beta_j)=\frac{2s(b)-s(2b)}{p-1}=1 .
+\]
+Here $G_b^2=J(\omega^{-b},\omega^{-b})G_{2b}$ follows by grouping the double sum according to the sum of its two arguments. For odd $p$ we have $2b=p+1$, and for $p=2$ both digit sums equal one. Keeping the leading unit and using $\lambda^{p-1}/p\equiv-1\bmod\lambda$ gives
+\begin{equation}\label{eq:jacunit}
+              \beta_j/p\equiv-\omega(-1)^{-b}/(b!)^2\pmod p .
+\end{equation}
+The chosen completion of $B_e$ is $\Q_p$, since the decomposition group in $L_e$ is exactly $\langle p\rangle$.
+
+\subsection{From characters to matrices}
+We record the elementary calculation that will be used again after ramified base change.
+
+\begin{lemma}[Semilinear determinant]\label{lem:det}
+Let $\sigma$ be an automorphism of a valued field $U$ preserving an integer-valued order $v$ on $U^\times$. For $B\in\GL_r(U)$ set $B_k=B\sigma(B)\cdots\sigma^{k-1}(B)$. Then
+\begin{equation}\label{eq:det}
+              v(\det B_k)=k\,v(\det B).
+\end{equation}
+In particular if $B_k=xI_r$ with $v(x)=1$, then $k\mid r$.
+\end{lemma}
+\begin{proof}
+Apply multiplicativity of the determinant and the identity $\det\sigma(B)=\sigma(\det B)$. Each of the $k$ nonzero factors has the same order. In the scalar case the right side of \eqref{eq:det} equals $r$.
+\end{proof}
+
+Suppose $r$ copies descend to $\Q$. Extend to $\Q_p$ and project to the coefficient Galois orbit singled out in \eqref{eq:jac}. This orbit has length $n$, and its inertia algebra is the unramified degree-$n$ field $U=\Q_p(\zeta_e)$. The corresponding space has $U$-rank $r$. Frobenius acts by $B\sigma$ with $\sigma(\zeta_e)=\zeta_e^{p^{-1}}$. As $F^n=\beta_j$, Lemma~\ref{lem:det} gives $n\mid r$. Conversely, on $L_e^{d_e}$ let inertia multiply by $\zeta_e$ in the chosen labeling and let Frobenius shift coordinates cyclically, applying $\sigma$ to entries and multiplying by $\beta_j$ on the return. Its $d_e$th power is $\beta_j$. Restriction to $\Q$ supplies $d_e$ copies of each order-$e$ line with the correct return scalar. Take $n/d_e$ copies for each $e$. This proves the exact rational multiplicity without global reciprocity.
+
+For the general coefficient field, inertia and Frobenius generate the cyclic algebra
+\begin{equation}\label{eq:cyc}
+    A_e=(L_e/B_e,\sigma,\beta_j),\qquad
+    Fz=\sigma(z)F,\quad F^{d_e}=\beta_j .
+\end{equation}
+Indeed, the primitive inertia polynomial cuts out the algebra $L_e$, conjugation acts as stated, and \eqref{eq:beta} specifies a single element of its fixed field with the required values on all embeddings. The displayed relations give a central simple algebra of degree $d_e$ over $B_e$. On splitting it, the representation at each central embedding is one standard module. For each field factor $B'$ of $B_e\otimes_\Q E$, the necessary and sufficient condition for $r$ copies is
+\[
+                         \ind(A_e\otimes_{B_e} B')\mid r .
+\]
+In a matrix algebra over a division algebra of degree $u$, a simple module splits as $u$ copies of the standard module after scalar extension. This proves necessity and gives sufficiency by restricting scalars from the factors $B'$ and summing. The central idempotents and the primitive inertia polynomials separate these tests intrinsically.
+
+By the local and global invariant theorems for Brauer groups \cite{Milne}, the index over a number field is the least common multiple of the local indices. Local invariants multiply by degree on restriction. The three kinds of place give the following conditions.
+
+\heading{Finite places away from $p$}
+For $l\ne p$ the actual $l$-adic cohomology at $p$ is a model over $\Q_l$. Frobenius has a semisimple power by \eqref{eq:lines}, hence is semisimple. Projecting to the central factors as above shows that $A_e$ splits at each place over $l$.
+
+\heading{Places over $p$}
+The prime $p$ splits completely in $B_e$. Each completion of $L_e/B_e$ there is unramified of degree $d_e\mid n$. The invariant of an unramified cyclic algebra with Frobenius generator is the valuation of its parameter divided by its degree, up to sign for the inverse generator. Thus each index divides $n$, and the selected place in \eqref{eq:jac} has index $n$. Its centre is $\Q_p$, so it occurs with every completion $E_\lambda$ above $p$. This gives precisely the divisibilities in \eqref{eq:criterion}.
+
+\heading{Archimedean places}
+For odd $n$ all the degrees $d_e$ are odd, so there is no real obstruction. For even $n$, take $e=p+1$. Then $d_e=2$, the field $B_e$ is totally real and $L_e$ is totally imaginary. Frobenius exchanges a pair of inverse inertia lines. The polarization pairs them perfectly with multiplier $p$. The determinant on this pair is therefore $p$, whereas the matrix exchanging the lines has determinant $-\beta_j$. Thus $\beta_j=-p$, giving the nonsplit quaternion class at every real place of $B_e$. Every real index is at most two. This proves the real condition and completes Proposition~\ref{prop:prototype}.

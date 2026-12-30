@@ -1,0 +1,152 @@
+\section{Reconstruction from global Euler data}\label{s:global}
+We now replace the local twists of Theorem~\ref{th:detect} by permutation representations of number fields. Two difficulties arise. A polynomial formed over $\Q$ combines all places above a given prime, and a single local polynomial only sees the ends of the monodromy strings. We first give an intrinsic test for their centres. In this section the local linear algebra is unconditional. Every assertion about a system of global $L$-functions states the required input separately.
+
+\subsection{Reading monodromy centres from tensor powers}
+Fix $V\ne0$ over a local field of residue size $q$, and a real reference weight $w$. On a string of Frobenius eigenvalues $\alpha,\alpha q,\ldots,\alpha q^b$, starting in $\ker N_V$, put
+\[
+ c=\log_q|\alpha|+(b-w)/2,\qquad c_+=\max c .
+\]
+For $m\ge1$, let $R_m$ be the largest modulus of a reciprocal root of $P_K(V^{\otimes m},T)$ divided by $q^{mw/2}$. Set $R_m=0$ when the polynomial is $1$.
+
+\begin{proposition}\label{prop:power}
+We have $R_m\le q^{mc_+}$, with equality for every positive multiple of some $m_0\le\dim V\cdot\exp(r(I_K))$. In particular
+\begin{equation}\label{eq:growth}
+                  \limsup_{m\to\infty}R_m^{1/m}=q^{c_+}.
+\end{equation}
+If $V$ has a perfect equivariant pairing of weight $2w$ in the tensor square (a pairing to the unramified line with Frobenius $q^w$), the even subsequence converges to this value after taking $m$th roots.
+\end{proposition}
+
+\begin{proof}
+The Weil module is semisimple by the central-power argument in Section~\ref{s:detect}. For each $b\ge0$ split the quotient
+\[
+ \ker N_V^{b+1}/(\ker N_V^b+N_V\ker N_V^{b+2})
+\]
+equivariantly in its numerator. Apply successive powers of $N_V$ to the lifts of its irreducible summands. The initial lifts give bases of the successive quotients of the filtration on $V/N_VV$ by kernels. The strings span $V$ by nilpotence, and the Jordan block count gives equality of dimensions. Each resulting block has constant $c$ since a power of Frobenius acts by a scalar on its initial summand.
+
+For one string take an orthogonal basis $e_0,\ldots,e_b$ with $Ne_j=e_{j-1}$ for $j>0$ and $\|e_{j-1}\|^2=j(b-j+1)\|e_j\|^2$. Direct subtraction gives $[N^*,N]e_j=(2j-b)e_j$. On a tensor of strings the commutator for the sum of the monodromies is the sum of these commutators. The grading $h=\sum_i(2j_i-b_i)$ is lowered by two under $N$. Thus the kernel is graded, and for a homogeneous $x$ in it
+\[
+          h\|x\|^2=-\|N^*x\|^2\le0 .
+\]
+The normalized modulus in degree $h$ is $q^{\sum_i c_i+h/2}$. This proves the upper bound before taking inertia invariants.
+
+Choose a full block $W$ of maximal deviation and set $a=\dim W$. Antisymmetrization embeds $\det W$ in $V^{\otimes a}$. On this line $N$ acts by its trace, zero. The exponents relative to the centre add to zero in each string, giving $|\det r_W(F)|=q^{a(w/2+c_+)}$. Raise the line to the order of its inertia character. The resulting line proves equality at $m_0=a|\det r_W(I_K)|$ and its tensor powers prove the assertion about multiples.
+
+In the paired case the deviations occur in opposite pairs, so $c_+\ge0$. The inverse pairing embeds a line of normalized modulus one and trivial inertia in the tensor square. Use the largest multiple of $2m_0$ at most $m$ and fill the remaining even degree with this line. For even $m\ge2m_0$ this gives $q^{(m-2m_0)c_+}\le R_m\le q^{mc_+}$.
+\end{proof}
+
+\begin{corollary}\label{cor:continuous}
+Let $V$ now denote a paired system over a number field $k$, pure and unramified of weight $w$ away from a finite set. Use the actual tensor and monodromy operators at every place. Suppose that for an unbounded sequence of even $m$ the product
+\begin{equation}\label{eq:cont}
+        \prod_{v\nmid\infty}P_{k_v}(V_v^{\otimes m},q_v^{-mw/2-s})^{-1}
+\end{equation}
+agrees wherever defined in $\Re s>1$ with a continuous complex-valued function there. Then every string at every finite place has centre $w/2$ in log modulus. This holds for a general system if the hypothesis is imposed on all powers of both it and its dual with opposite reference weights.
+\end{corollary}
+\begin{proof}
+The product away from the exceptional set is locally normally convergent and nonvanishing there by the geometric series for its logarithm. A normalized reciprocal root of modulus greater than $q_v$ would give a pole in this half-plane. The remaining factors are reciprocal polynomials and cannot cancel it. Values close to the pole contradict continuity. Thus $R_{m,v}\le q_v$ on the given sequence. Proposition~\ref{prop:power} and symmetry give the result. In the unpaired case apply \eqref{eq:growth} in both directions.
+\end{proof}
+
+If the deviations are half-integral and the inertia exponents are at most $H$, a single even $m\ge 2H\dim V+4$ suffices in the paired case. A positive deviation would force $R_{m,v}\ge q_v^2$. The condition on \eqref{eq:cont} must include the exceptional factors. Continuity of the product with those factors omitted follows already from the good-place bounds.
+
+\subsection{Induction and its normalization}
+Let $k$ be a number field, $V$ of rank $n$ over $k$, and $U$ its induction to $\Q$. Write $f_v=[\kappa(v):\F_p]$ for $v\mid p$. For the local induction from $H=W_{k_v}$ to $W=W_{\Q_p}$ use
+\[
+ f(xh)=r(h)^{-1}f(x),\quad (R(g)f)(x)=f(g^{-1}x),\quad
+                    (\mathcal N f)(x)=|x|^{-1}N_V f(x).
+\]
+The identity $N_Vr(h)^{-1}=|h|r(h)^{-1}N_V$ gives the required covariance and $R(g)\mathcal NR(g)^{-1}=|g|\mathcal N$. These formulas apply to systems whose realization functor is compatible with induction. For geometric cohomology, composing the structure morphism with $\operatorname{Spec}k\to\operatorname{Spec}\Q$ gives a disjoint union after base change, indexed by embeddings. Restriction to a decomposition group gives one orbit for each $v\mid p$. On a common extension where the blocks are semistable, the inertia logarithm away from the coefficient prime, or the operators on the semistable period module at that prime, act separately on the blocks. Transport from the identity block gives the indicated scaling of $N_V$. The following computation needs only the displayed local model.
+
+The kernel of $\mathcal N$ is the induction of the kernel. Its inertia invariants consist of $f_v$ copies of $(\ker N_V)^{I_v}$, cyclically permuted, with return map $F_v$. The determinant of this cycle and the conductor-discriminant formula give
+\begin{equation}\label{eq:indpoly}
+ \begin{aligned}
+ P_{\Q_p}(U,T)&=\prod_{v\mid p}P_{k_v}(V,T^{f_v}),\\
+ a_p(U)&=n\,v_p(|d_k|)+\sum_{v\mid p} f_v a_v(V).
+ \end{aligned}
+\end{equation}
+Indeed the ordinary conductor formula applies to the Weil part after unramified twists reducing its summands to finite image. Such twists extend across the induction by choosing an $f_v$th root. The correction $\dim V^{I_v}-\dim(\ker N_V)^{I_v}$ is multiplied by $f_v$ by the same cycle calculation.
+
+For clarity we give the other normalization checks. Put $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)$. The two real signs at a complex place combine by $\Gamma_\R(s)\Gamma_\R(s+1)=\Gamma_\C(s)$. With additive characters pulled back by trace and self-dual measures, induction in virtual dimension zero gives
+\[
+             W_{\Q_p}(\Ind_{k_v}^{\Q_p}V_v)=
+                       \lambda_v^n W_{k_v}(V_v).
+\]
+Here $W$ denotes the central local root number and $\lambda_v$ is the ratio for the trivial character \cite{Ces,Rohrlich}. The monodromy determinant is compatible since $\det(-p^{-s}D)=\det(-p^{-f_vs}A)$ for a cycle $D$ with return map $A$. Including the archimedean factors, $\prod_v\lambda_v=1$ by comparison of the Artin functional equation for the permutation representation with the Dedekind functional equation. Thus the conductor is $|d_k|^n\prod_v q_v^{a_v(V)}$, with finite $v$ in the product, and the global phase is unchanged. For even $w$, Frobenius reciprocity also gives
+\begin{equation}\label{eq:tate}
+             [U(w/2)^{\rm ss}:\one]=[V(w/2)^{\rm ss}:\one].
+\end{equation}
+To see that composition multiplicities suffice, restrict a simple module to the finite-index normal core. The translates of a simple submodule span it. Induction therefore restricts to a semisimple module on the core, and averaging splittings over the finite quotient gives semisimplicity. Apply exactness to a composition series.
+
+\subsection{One extension for any finite list}
+The following finite variant of recovery by restriction \cite{DD,DD2} allows one to start with an inertia bound on only one side.
+
+\begin{theorem}\label{th:pack}
+Fix a finite set $S$ of places of $k$, all nonarchimedean, and a rank bound $d\ge1$. For each $v\in S$ prescribe an open subgroup $J_v\subset I_v$ normal in $G_{k_v}$. There is one finite extension $l/k$ with the following property. At every $v\in S$ compare two pure parameters of equal rank at most $d$ and common weight, the first trivial on $J_v$ in its Weil part. At the other places above the same rational primes allow arbitrary parameters of rank at most $d$. If for each of these $p$ the two merged polynomials
+\begin{equation}\label{eq:merge}
+                    Q_p(T)=\prod_{a\mid p\ {\rm in}\ l}
+                                 P_{l_a}(V|_{W_{l_a}},T^{f_a})
+\end{equation}
+are equal, the two original parameters agree up to Frobenius semisimplification at all $v\in S$. The extension depends only on the prescribed data.
+\end{theorem}
+\begin{proof}
+First consider any finite list of local extensions $k_i/k_{v_i}$ at places over $p$, repeated if needed. Number them from one separately at each $p$. Put $B=1+d[k:\Q]$ and take an integer $D$ larger than every $\sum_{i:v_i=v}B^i[k_i:k_v]$. Prescribe the product of $B^i$ copies of $k_i$ at each $v_i$, filling the remaining dimension at each $v\mid p$ with one unramified field. This includes the places with no prescribed tests. These degree-$D$ étale algebras occur simultaneously in a field $l/k$. Translate primitive elements to make the local defining polynomials pairwise coprime. Approximate their monic products coefficient by coefficient, imposing an Eisenstein condition at a further place. Hensel lifting and Krasner's lemma preserve all the local algebras \cite{Conrad}.
+
+For $\beta\ne0$ write $\nu_\beta$ for the order at $T=\beta$ and $a_i$ for the absolute residue degree of $k_i$. Then
+\[
+ \nu_\beta(Q_p)=e_\beta+\sum_i B^i\nu_\beta(P_{k_i}(V,T^{a_i})),
+                       \qquad 0\le e_\beta\le d[k:\Q]<B .
+\]
+Indeed $T\mapsto T^a$ is unramified at every nonzero root. Each filler contributes at most $d$, and each higher digit is also at most $d$. The base-$B$ digits recover the multiplicities even at shared roots. Constant term one recovers the polynomials, from which one removes the substitution.
+
+To specify the list at $v$ let $H=I_v/J_v$ and let $F$ be the image of a geometric Frobenius in $G_{k_v}/J_v$. For each $u\in H$ and $1\le j\le d$, take the fixed field of the inverse image of $\overline{\langle uF^j\rangle}$. The latter procyclic group maps isomorphically to $j\widehat{\Z}$ in the unramified quotient. Indeed the continuous power map from $\widehat{\Z}$ surjects onto it and its composite is multiplication by $j$, which is injective. The local field has degree $j|H|$, inertia $J_v$ in the absolute group and residue degree $j$.
+
+The test $(1,1)$ has full visible dimension on the first side in the following weighted sense. Each reciprocal root $\alpha$ contributes
+\[
+                         1+w-2\log_{q_v}|\alpha|
+\]
+to the dimension, exactly the length of its string. In general the sum is $\dim V^{J_v}$ for the Weil action, because taking finite inertia invariants preserves each string decomposition. Equality and the common rank force trivial $J_v$-action on the second side as well. The tests now give the characteristic polynomials of $uF^j$ on the whole kernel. The test $(1,1)$ supplies a common characteristic polynomial of $F$ of degree at most $d$ and nonzero constant term. Hence Cayley--Hamilton extends $\Tr(uF^j)$ from $1\le j\le d$ to every integer $j$, in both directions. The resulting characters determine the semisimple Weil kernels. Purity restores the strings as in Section~\ref{s:detect}. Zero rank is immediate.
+\end{proof}
+
+\begin{corollary}[A functional-equation criterion]\label{cor:rigid}
+Suppose over this one extension the two normalized Euler products agree away from finitely many places and have meromorphic completions
+\[
+ B_i(s)=C_i^{s/2}\prod_{\mu\in M_i}\Gamma_\R(s+\mu)
+                \prod_a P_{i,a}(q_a^{-s})^{-1},
+ \qquad B_i(s)=\eta_i\overline{B_i(1-\bar s)} .
+\]
+Here $C_i>0$, $\eta_i\ne0$, $\Re\mu>-1/2$, each normalized reciprocal root has modulus $<q_a^{1/2}$ and the products converge absolutely sufficiently far right. Then the merged polynomials agree at every rational prime, and $M_1=M_2$, $C_1=C_2$, $\eta_1=\eta_2$.
+\end{corollary}
+\begin{proof}
+The quotient continues as an exponential times a gamma quotient times finitely many rational functions $R_p(p^{-s})$ with $R_p(0)=1$. It has no zero or pole on $\Re s\ge1/2$, hence none anywhere by reflection. A nonzero finite zero or pole of a reduced $R_p$ yields a whole vertical progression of step $2\pi i/\log p$. A progression from a different prime meets it at most once, since logarithms of distinct primes have irrational ratio. The gamma divisor lies on finitely many horizontal lines. Thus no such divisor can be cancelled. This gives $R_p=1$. Writing $\delta(a)$ for the difference of the multiplicities of shift $a$, the net pole order at $-a$ is $\sum_{j\ge0}\delta(a-2j)$. Subtract the value at $a-2$ to obtain $\delta(a)=0$. Reflection of the remaining exponential forces the constants as asserted.
+\end{proof}
+
+The same quotient argument works for a pair of dual equations if the two dual systems satisfy the corresponding right-half-plane bounds and agreement off a finite set. This is useful when the dual has been constructed separately. Equality after a common weight normalization is equivalent to equality before it by rescaling $T$ at each $p$.
+
+\subsection{Two fields for a single conjugacy class}
+The extension in Theorem~\ref{th:pack} can have large degree. The next construction instead extracts one complex character value at a time. Let $D=\Gal(L/k_v)$ be a finite quotient through which the inertia actions of both kernels factor on inertia. Such an $L$ exists by taking a sufficiently small open normal subgroup of $G_{k_v}$. Write $I$ for its inertia image and $F$ for geometric Frobenius. For $j\ge1$ define
+\[
+ e=\exp D,\qquad b_j=\prod_{\ell\mid e,\ \ell\ {\rm prime}}\ell^{v_\ell(j)},
+                 \qquad n=e b_j .
+\]
+Adjoining the unramified extension of degree $n$ to $L$ gives a group $H=D\times_{D/I} C_n$. If $\xi$ is the geometric generator of $C_n$, the order of $\xi^j$ is $e$, since $\gcd(j,n)=b_j$. For $h\in F^j I$ set $x=(h,\xi^j)$, let $A$ be the field fixed by $\langle x\rangle$ in this compositum and let $P_h$ be its permutation module. Then $[A:k_v]=|I|b_j$ and
+\begin{equation}\label{eq:class}
+            \chi_{P_h}(u,\xi^j)=\frac{|Z_H(x)|}{e}\,
+                    \one_{\{u\sim_D h\}}\quad (u\in F^jI).
+\end{equation}
+In fact a conjugate of $(u,\xi^j)$ equal to $x^a$ must have $a\equiv1\bmod e$ by its cyclic coordinate. Conversely every conjugator in $D$ lifts. Counting conjugators and dividing by $e$ counts the fixed cosets. The cyclic coordinate distinguishes generators of the same cyclic subgroup.
+
+Let $r=j+1$ and let $B_r/k_v$ be unramified of degree $r$. Realize two number fields $l_+,l_-$ of equal relative degree $r[A:k_v]$ by the approximation used above. Prescribe at $v$ the two algebras
+\[
+                A^{\times r},\qquad A\otimes_{k_v}B_r,
+\]
+and at every other place over $p$ prescribe split algebras on both sides. The difference of their permutation modules vanishes at those other places. At $v$ it is $P_h\otimes(r\one-\mathrm{reg}_{C_r})$, whose character in degree $j$ is $r$ times \eqref{eq:class}.
+
+To see exactly what is tested, put $T_{V,v}(a)=\Tr(F_v^a\mid(\ker N_V)^{I_v})$. By the logarithmic derivative of \eqref{eq:indpoly}, equality of the induced polynomials for a permutation twist $\Pi$ gives equality of
+\[
+                \sum_{u\mid p,\ f_u\mid b} f_u\,T_{V\otimes\Pi,u}(b/f_u)
+\]
+for every $b>0$. Subtract the two tests at $b=f_vj$. The trace of a lift of $h$ of degree $j$ on $\ker N_V$ is well defined, since two lifts differ by inertia in the kernel of the quotient. Averaging over inertia leaves just the difference of the two kernel traces on this lift times
+\[
+                \frac{f_v r |Z_H(x)|\,|\mathrm{cl}_D(h)|}{e|I|}>0.
+\]
+Thus the two values coincide. For ranks at most $d$, repeat for $1\le j\le2d$ and all classes in these cosets. The product of the two Frobenius characteristic polynomials gives a recurrence of order at most $2d$ with nonzero constant term. Hence all integer degrees agree and, in the pure case of common weight, so do the full parameters. This argument requires no gamma or root-number comparison when the induced polynomials are given directly.
+
+If the comparison holds after every change of coefficient embedding fixing a given number field $E$, the unnormalized traces and polynomial coefficients lie in $E$ by the fixed-field property of $\Aut(\C/E)$. One removes the real weight normalization before applying this argument. Theorem~\ref{th:global} explains why a further descent question remains.

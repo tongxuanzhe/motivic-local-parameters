@@ -1,0 +1,95 @@
+\section{Simultaneous prescription on one Jacobian}\label{s:globalconstruction}
+The curves of Proposition~\ref{prop:prototype} generally have different genera. To impose their local parameters on one global curve we need a way to raise the genus without removing the obstruction. Write $\Sp_2$ for the parameter of a split multiplicative elliptic curve, with Weil part $\one\oplus\Q_\ell(-1)$ and rank-one monodromy.
+
+\subsection{Smoothing split nodes}
+
+\begin{lemma}\label{lem:nodes}
+Let $\mathcal C\to S$ be a projective flat family of geometrically integral nodal curves of arithmetic genus $g$ over a local field $K$, with a section in the smooth locus. Suppose the fibre at $s_0\in S(K)$ has exactly $h$ split ordinary nodes and its normalization $C_*$ has potentially good reduction. For every smooth fibre sufficiently close to $s_0$ in $S(K)$ one has
+\begin{equation}\label{eq:nodes}
+        D_K(C_s)\simeq D_K(C_*)\oplus\Sp_2^{\oplus h}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Temporarily use covariant Tate modules and an arithmetic Frobenius $\Phi$. Write $q$ for the residue cardinality. For a smooth genus-$g$ curve and every $u\in I_K$, the trace of $u\Phi^k$, $k>0$, is an integer of absolute value at most $2gq^k$. To see this, use the equivariant semistable description. The graph terms have integral lattices, with one term Tate twisted. Only fixed normalized components contribute. There, a descent isomorphism composed with Frobenius gives the trace by the fixed point formula. Taking a power to kill the finite part of descent gives eigenvalue moduli $1,q^{k/2},q^k$ by the Weil theorem for curves. The same bounds apply to the proposed right side. Passing from geometric cohomology to arithmetic Tate modules takes the dual and inverts the group element. Removing the unipotent correction in the Weil--Deligne construction preserves traces, as is seen on the filtration by kernels of powers of monodromy.
+
+Put $A_*=\Jac(C_*)$. Choose a prime $\ell$ different from the residue characteristic so large that
+\[
+             \ell>4gq^{4g},\qquad
+             \ell\nmid(q-1)\det(1-\Phi\mid T_\ell A_*).
+\]
+Such a choice is possible. The determinant is independent of $\ell$ by the integral traces of powers and Newton identities. It is nonzero because the normalization has potentially good reduction and its eigenvalues have weight one. An empty determinant is one.
+
+Let $J_0=\operatorname{Pic}^0(C_{s_0})$. Gluing the pairs of branches gives an exact sequence of Galois modules
+\begin{equation}\label{eq:torus}
+         0\longrightarrow T=\mu_\ell^h\longrightarrow V=J_0[\ell]
+          \longrightarrow A_*[\ell]\longrightarrow0 .
+\end{equation}
+Each split node contributes one split torus. The relative identity component of the Picard scheme is smooth here \cite[Chapters 8--9]{BLR}. The obstruction group for deforming a line bundle is $H^2(\mathcal O)=0$, and multiplication by $\ell$ has invertible differential. Hence the relative kernel is étale near each of these torsion points.
+
+Over a finite Galois extension splitting the finite set $V$, take a local inverse to the étale projection at each point. Shrink the common neighbourhood of $s_0$ so that the sections are disjoint. There are only finitely many addition relations and Galois transports between the sections. Each persists after shrinking by uniqueness of the local inverse. Restricting the parameter to $S(K)$ gives a Galois-equivariant injection $V\hookrightarrow J_s[\ell]$. We have only continued the torsion of the singular fibre.
+
+The Weil pairing restricts to a map $V\to T^\vee(1)$, whose target is trivial. Our choice of $\ell$ ensures that $\Phi-1$ is invertible on both outer terms of \eqref{eq:torus}, hence on $V$. The map is zero. As $\dim V=2g-h$, this gives $V=T^\perp$ and $J_s[\ell]/V\simeq T^\vee(1)$. Thus the traces on $J_s[\ell]$ agree with those on
+\[
+                      A_*[\ell]\oplus\mu_\ell^h\oplus\F_\ell^h .
+\]
+For $1\le k\le4g$ the difference of the two integral traces at $u\Phi^k$ has absolute value less than $\ell$, so the congruence is equality. For fixed $u$ the difference sequence is annihilated by the product of the two characteristic polynomials of $\Phi$. This polynomial has degree $4g$ and nonzero constant term. The consecutive equalities extend in both directions to all $k\in\Z$.
+
+These characters determine the semisimplified Weil representations. Weight--monodromy for curves pairs precisely the weight-zero and weight-two summands into length-two strings, with the remaining pure weight-one part having zero monodromy. Reverting to geometric cohomology proves \eqref{eq:nodes}.
+\end{proof}
+
+The added strings have rational models. Conversely the original potentially good part is recovered functorially as $\ker N/\operatorname{im}N$ since $N^2=0$. Thus adding these strings preserves the complete descent criterion, including the real-place obstruction.
+
+\subsection{Local branch polynomials}
+Write $D=2g+2$. Use the equation $z^2=H(X)$ with $H(0)=1$ and $\deg H\le D$. The reciprocal $h(T)=T^D H(1/T)$ is monic. It gives the same double cover after $T=1/X$, $Z=T^{g+1}z$.
+
+For $p\in S$ complete the square in \eqref{eq:proto} and set $x=X/(1+X)$, multiplying the branch polynomial by $(1+X)^{2g_{p,n_p}+2}$. Its degree is now $2g_{p,n_p}+2$ since the original polynomial is nonzero at $1$. Denote it by $H_p$. Choose $h_p=g-g_{p,n_p}$ distinct nonzero $a_i\in\Q_p$ sufficiently close to zero that $H_p(a_i)$ is a nonzero square. This uses openness of the square subgroup also at $2$. Put
+\[
+                    H_{p,0}=H_p(X)\prod_{i=1}^{h_p}(1-X/a_i)^2.
+\]
+The double cover is geometrically integral with exactly $h_p$ split nodes and normalization $C_{p,n_p}$. Replacing $X$ by $p^bX$ for sufficiently large $b$ clears denominators and preserves the constant term. The universal family of double covers has a smooth section above zero. Restricting to the geometrically integral nodal locus, Lemma~\ref{lem:nodes} supplies an open coefficient neighbourhood. It contains an entire congruence class modulo $p^{k_p}$ of the monic reciprocal polynomial. Every smooth member satisfying these congruences has
+\begin{equation}\label{eq:localrecipe}
+ D_p(C)\simeq D_p(C_{p,n_p})\oplus\Sp_2^{\oplus h_p},\qquad
+ P_p(D_p(C),T)=(1-T)^{h_p}.
+\end{equation}
+The conductor exponent is $2g_{p,n_p}+h_p$, since the first summand is tame with no inertia invariants and each string contributes one.
+
+\subsection{Controlling every remaining prime}
+Impose the following disjoint sets of congruences on $h$.
+\begin{enumerate}
+\item If $2\notin S$, take $H(X)\equiv1+4X^{D-1}\pmod8$. Then $y^2-y=(H-1)/4$ is smooth in the finite chart modulo two. At infinity its right side in reciprocal coordinates reduces to $t$, giving smoothness there.
+\item At each odd prime $l\le D$ outside $S$, prescribe a squarefree reduction.
+\item At three new, sufficiently large odd primes prescribe squarefree factorization patterns $(D)$, $(D-1,1)$ and $(2,1,\ldots,1)$. Finite fields have irreducibles of each required degree.
+\item At two further large odd primes $q_1,q_2$ impose
+\[
+        h(T)\equiv T^2\prod_{i=1}^{D-2}(T-i)+q_j\pmod{q_j^2}.
+\]
+The only double root is zero. The critical point lifting zero is zero modulo $q_j$, so its critical value is $q_j$ modulo $q_j^2$. The node has thickness one, with connected geometric normalization. The regular model has dual graph a single loop. This gives toric rank one and trivial component group.
+\end{enumerate}
+Write $h(T)=a(T)+c$ with $a$ monic and $a(0)=0$. First choose its nonconstant coefficients subject to the given congruences, so that $a'$ has simple zeros with distinct critical values in characteristic zero. The condition is nonempty Zariski open, as witnessed by $T^D-T$. A full-rank congruence lattice is Zariski dense, by induction on the number of coefficients.
+
+Only finitely many additional primes divide leading coefficients or discriminants of $a'$ and of $\operatorname{Res}_T(a'(T),Z-a(T))$. At each of these primes outside the list one has $l>D$. At most $D-1$ residues of $c$ can produce a multiple root, so a good residue exists. Now choose $c$ by the Chinese remainder theorem. At every remaining odd prime all critical points are simple and all their values distinct. Thus at most one double root occurs, independently of $c$. Monicity makes the even-degree chart at infinity smooth there. This proves semistability at every prime outside $S$.
+
+\subsection{Monodromy, minimality and tensor constructions}
+The three factorization patterns give transitivity, a cycle fixing one letter, and a transposition. The stabilizer of that letter is transitive on the other letters, so the group is doubly transitive. Its conjugates of the transposition include every transposition. Thus the Galois group is $S_D$. Since $D\ge6$, Zarhin's theorem \cite[Theorem 2.1]{Z1} yields $\End_{\bQ}(J)=\Z$. For each $\ell$, choose one of $q_1,q_2$ different from $\ell$. The toric rank-one criterion of \cite[Theorem 4.3]{Z2} gives open image in the symplectic similitude group, hence full Zariski closure. On repeating the construction, choose $q_1$ of good reduction for all previous Jacobians. Positive semistable toric rank persists over finite extensions and excludes a geometric isogeny to any of them.
+
+The intrinsic quotient after Lemma~\ref{lem:nodes} and Proposition~\ref{prop:prototype} prove \eqref{eq:criterion}. Its rational multiplicity condition is $n_p\mid r$. For one copy, sum the degrees $[E_\lambda:\Q_p]$ over $\lambda\mid p$ to obtain $n_p\mid[E:\Q]$. If $S\ne\varnothing$ the lower bound is attained by
+\begin{equation}\label{eq:minfield}
+             E=\Q\left(\sqrt[L]{-\prod_{p\in S}p}\right).
+\end{equation}
+The polynomial is Eisenstein at each indicated prime, and $E$ has no real embedding for even $L$. For $S=\varnothing$ use $\Q$. This finishes the proof of Theorem~\ref{th:global}.
+
+\begin{corollary}\label{cor:tensor}
+For the rational André tensor category over $\Q$ generated by $H^1(J)$ and Tate objects, the one-copy conditions of Theorem~\ref{th:global} are precisely the conditions for compatible local tensor models over $E$ at all finite places, up to tensor isomorphism after complexification.
+\end{corollary}
+\begin{proof}
+Use the Betti fibre functor. Polarization bounds the tensor group by $\GSp_{2g}$ with the similitude character on $\Q(-1)$. Motivated tensors defined over the ground field are fixed under the corresponding Galois action after comparison \cite{Andre}. Full algebraic monodromy gives the reverse inclusion. It remains to check that a model of the generator can carry the prescribed symplectic structure.
+
+The multiplier $\nu$ is rational. In the $E$-model an alternating matrix $B$ must satisfy
+\[
+         r(w)^tBr(w)=\nu(w)B,\qquad N^tB+BN=0 .
+\]
+Use generators of the finite inertia image and one Frobenius. The solution space is linear over $E$. Its determinant polynomial is nonzero somewhere over $\C$, hence also over the infinite field $E$. Choose a nondegenerate solution and a symplectic basis over $E$.
+
+To compare two such forms over $\C$, write $B_2(x,y)=B_1(Sx,y)$. The invertible operator $S$ is self-adjoint for $B_1$ and commutes with $r,N$. Choose a polynomial square root $U$ of $S$ by taking the truncated series at each nonzero eigenvalue to the order of its largest Jordan block and using the Chinese remainder theorem. Then $B_1(Ux,Uy)=B_2(x,y)$ and $U$ commutes with the parameter. Evaluating algebraic representations of $\GSp_{2g}$, with the derived action on $N$, now preserves every arrow and idempotent image. The converse follows by evaluating at the generator.
+\end{proof}

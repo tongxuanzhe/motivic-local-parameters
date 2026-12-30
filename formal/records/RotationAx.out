@@ -1,0 +1,4 @@
+'TwistSeparation.rotation_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistSeparation.first_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistSeparation.rotation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistSeparation.two_probes' depends on axioms: [propext, Classical.choice, Quot.sound]

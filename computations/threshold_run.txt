@@ -1,0 +1,8 @@
+F_2^3, modulus 0xb, C7=3, C49=3
+  m=7: primitive trace=6, middle A=-2, middle B=+5, leading=8
+F_2^6, modulus 0x43, C7=101, C49=101
+F_2^9, modulus 0x211, C7=633, C49=633
+F_2^12, modulus 0x1053, C7=4049, C49=4049
+F_2^21, modulus 0x200005, C7=2102145, C49=2080641
+  m=49: primitive trace=21504, middle A=-1024, middle B=-2795, leading=2097152
+220 orbit and base-change cases passed

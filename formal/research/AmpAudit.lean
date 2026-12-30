@@ -1,0 +1,32 @@
+import ScalarAmplification
+
+#print axioms ScalarAmplification.cv
+#print axioms ScalarAmplification.sum_cv
+#print axioms ScalarAmplification.cv_eval
+#print axioms ScalarAmplification.alt
+#print axioms ScalarAmplification.alt_zero
+#print axioms ScalarAmplification.alt_sq
+#print axioms ScalarAmplification.cv_zero
+#print axioms ScalarAmplification.cv_lower
+#print axioms ScalarAmplification.crush
+#print axioms ScalarAmplification.train
+#print axioms ScalarAmplification.train_mul
+#print axioms ScalarAmplification.sym
+#print axioms ScalarAmplification.sym_nonneg
+#print axioms ScalarAmplification.sym_mul
+#print axioms ScalarAmplification.Separated
+#print axioms ScalarAmplification.Separated.alt_limit
+#print axioms ScalarAmplification.Separated.nonneg
+#print axioms ScalarAmplification.sym_exact
+#print axioms ScalarAmplification.oscillation
+#print axioms ScalarAmplification.Separated.return_limit
+#print axioms ScalarAmplification.recover
+#print axioms ScalarAmplification.Gauge
+#print axioms ScalarAmplification.Gauge.zero
+#print axioms ScalarAmplification.Gauge.double
+#print axioms ScalarAmplification.Gauge.sym_scale
+#print axioms ScalarAmplification.Increment
+#print axioms ScalarAmplification.train_neg
+#print axioms ScalarAmplification.Increment.separated
+#print axioms ScalarAmplification.Increment.pair
+#print axioms ScalarAmplification.amplification

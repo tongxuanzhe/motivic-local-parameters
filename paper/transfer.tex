@@ -1,0 +1,129 @@
+\section{A Brauer calculation for supercuspidal transfers}\label{s:transfer}
+
+In Theorem~A a return scalar on a single inertia orbit determines an index. A related calculation works with virtual multiplicities and gives a precise criterion for a proposed Brauer identity of Xu \cite[Conjecture 1.4]{Xu}. We state the implication with its geometric input explicit. The proposed construction of this input in Section~\ref{s:geometry} requires independent review. Nothing in Theorems~A--C depends on that construction.
+
+\subsection{The representations and the comparison required}
+Let $K/\Q_p$ have residue cardinality $q=p^f$, let $\varpi$ be a uniformizer, and let $D/K$ now denote the central division algebra of invariant $1/n$. Take $n\ge2$, $G=\GL_n(K)$ and $\HH=D^\times\times W_K$. Let $s$ be a geometric Frobenius and $d(w)$ its degree convention, so $d(s)=1$. Put
+\[
+   v_D(b)=v_K(\operatorname{Nrd}b),\quad
+   \lambda(b,w)=v_D(b)+d(w),\qquad v_D(\varpi)=n .
+\]
+For an irreducible supercuspidal $\pi$ of $G$ with algebraic central character $\omega$ define
+\[
+   \rho=\JL(\pi),\qquad \tau=\rec_K(\pi)|\cdot|^{-(n-1)/2},\qquad
+   R=\rho\boxtimes\tau,\qquad z=\omega(\varpi).
+\]
+Local reciprocity sends $\varpi$ to geometric Frobenius and half powers use the positive square root of $q$. By \cite[Lemmas 2.14--2.15]{Xu} the common rationality field $E$ is a number field, $z\in E^\times$, and the image algebras satisfy $A_R=A_\rho\otimes_E A_\tau$. Here $A_V$ is the $E$-linear span of the image, with its ordinary multiplication. For an absolutely irreducible $V$ with character in $E$ it is central simple of degree $\dim V$. Indeed a basis of matrices from the group image over a splitting field has invertible trace Gram matrix, so every group element has $E$-valued coordinates in that basis.
+
+Choose $a^n=z$ in $\bQ$. Set
+\[
+ \pi_0(g)=a^{-v_K(\det g)}\pi(g),\qquad
+ \rho_0(b)=a^{-v_D(b)}\rho(b),\qquad
+ \tau_0(w)=a^{-d(w)}\tau(w).
+\]
+The correspondences commute with these twists. The central character of $\pi_0$ is trivial on $\varpi$ and finite on the units. The image of $\rho_0$ is finite by compactness modulo the centre. The untwisted parameter $\rec_K(\pi_0)$ also has finite image. A power of $s$ centralizes finite inertia, hence acts by a scalar by irreducibility. Its determinant has finite order, so the scalar has finite order.
+
+For a finite-dimensional module $V$ over an algebraically closed field write $m_U(V)$ for the Jordan--Hölder multiplicity of a simple module $U$. Extend this notation additively to virtual modules. Transport algebraic representations to the relevant algebraic closures using the chosen coefficient embedding.
+
+\begin{hyp}[Graded crystalline comparison]\label{hyp:cr}
+There is a finite Galois extension $L/K$ containing the unramified extension of degree $n$. Set $L_0=W(k_L)[1/p]$, with absolute arithmetic Frobenius $\sigma$. There are finitely many finite-dimensional $L_0$-spaces $V_i$ with signs $\epsilon_i\in\{\pm1\}$, each graded by $\Z/n$, with the following structures.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item They carry commuting actions of $D^\times$ linearly, of $\Gal(L/K)$ semilinearly through its action on $L_0$, and of an invertible $\sigma$-semilinear $\phi$ preserving the grading. Denote the Galois action by $g_w$ for $w\in W_K$.
+\item The linear action
+\begin{equation}\label{eq:lin}
+            P_i(b,w)=b\,g_w\phi^{f d(w)}
+\end{equation}
+maps degree $j$ to degree $j-\lambda(b,w)$. The scalar actions cancel since $w|_{L_0}=\sigma^{-f d(w)}$.
+\item With $R_0=\rho_0\boxtimes\tau_0$, one has
+$\sum_i\epsilon_i m_{R_0}(P_i)=(-1)^{n-1}$
+after extension of scalars.
+\end{enumerate}
+\end{hyp}
+
+\begin{theorem}[Conditional transfer identity]\label{th:xu}
+Under Hypothesis~\ref{hyp:cr}, for the class of the rational quaternion algebra ramified exactly at $p,\infty$ one has
+\begin{equation}\label{eq:xu}
+            [A_\rho]+[A_\tau]=(n-1)\operatorname{res}_{E/\Q}[B_{p,\infty}]
+                     \quad\text{in }\Br(E).
+\end{equation}
+The calculations at the places away from $p$ use only the ordinary Lubin--Tate description and the real sign theorem. The central character need not have finite order.
+\end{theorem}
+
+\subsection{Multiplicity one at finite level}
+Fix $\ell\ne p$. Let $X_J$ be the level-$J$ Lubin--Tate space modulo the central $\varpi^\Z$ in $D^\times$, for $J\subset\GL_n(\OO_K)$ compact open. Let $H^i$ be the direct limit of its geometric compactly supported $\overline{\Q}_\ell$-cohomology. The quotient has $n$ open and closed height pieces. They need not be geometrically connected. Two facts fix both the multiplicity and the conventions.
+
+First, Mieda \cite[Section 4, Theorem 4.2]{MieExplicit} uses geometric reciprocity and identifies the $\pi_0^\vee$-isotypic part of middle cohomology with $\pi_0^\vee\boxtimes\rho_0\boxtimes\tau_0$. In \cite[Theorem 3.1]{MieParity} apply the formula to $\pi_0^\vee$ and move the Tate twist to the right. The degree used there is $-d(w)$, giving the factor $q^{(n-1)d(w)/2}$. The supercuspidal type is absent in every other degree.
+
+Second, one must exclude other $G$-types in the same division-algebra isotypic component. Use the supercuspidal case of Boyer's calculation in \cite[Sections 3.5 and 4.1, Corollary 4.2.1]{Dat}, also used in the proof of \cite[Theorem 4.3]{MieExplicit}. In Dat's coinvariant notation the tensor factor for the multiplicity space of $\rho_0$ is $\rho_0^\vee$. Taking the central quotient first is legitimate since the compactly supported sum over heights is free for the central shift, as in \cite[(3.5.4)--(3.5.5)]{Dat}. Coinvariants by the remaining compact group are exact. The integer $d_{\rho_0^\vee}$ there equals one, leaving the unique elliptic type $\pi_0^\vee$. Thus, retaining the $\rho_0$ factor,
+\begin{equation}\label{eq:boyer}
+  H^i[\rho_0]_{\rm iso}=
+  \begin{cases}
+     \pi_0^\vee\boxtimes\rho_0\boxtimes\tau_0,& i=n-1,\\
+     0,&i\ne n-1 .
+  \end{cases}
+\end{equation}
+This second step is essential before taking invariants of a subgroup of $G$.
+
+Take $J=K_1(\mathfrak p^c)$, where the bottom row is congruent to $(0,\ldots,0,1)$ modulo $\mathfrak p^c$, and $c$ is the conductor exponent of $\pi_0^\vee$. The newvector theorem gives $\dim(\pi_0^\vee)^J=1$ \cite{Miy}. Pullback and averaged trace in the finite étale tower identify $J$-invariants with cohomology at this one level. Thus
+\begin{equation}\label{eq:virt}
+  m_{R_0}\left(\sum_i(-1)^i H_c^i(X_{J,C},\overline{\Q}_\ell)\right)=(-1)^{n-1},
+  \qquad C=\widehat{\bar K}.
+\end{equation}
+The right action of $b$ on points raises height by $v_D(b)$. The arithmetic descent isomorphism precomposes the framing quasi-isogeny with inverse relative $q$-Frobenius and lowers height by one \cite[Section 3.1]{MieParity}. Consequently pullback sends height $j$ to $j-\lambda(b,w)$. This also agrees with the height-zero stabilizer in \cite[Section 3.5.1]{Dat} at $g=1$.
+
+\subsection{Removing the radical from the coefficient field}
+Let $P$ be any action satisfying the indicated height rule over a field containing $z$. Choose representatives $0,\ldots,n-1$ of the grades. For $x=(b,w)$ replace the matrix block from $j$ to $i$ by
+\begin{equation}\label{eq:integral}
+       (P_z(x))_{ij}=z^{(\lambda(x)+i-j)/n}P(x)_{ij}
+                  \quad(i\equiv j-\lambda(x)\bmod n),
+\end{equation}
+and leave the other blocks zero. The exponent is integral. In a composition the intermediate index cancels, giving a representation on the original field. After adjoining $a$ the diagonal operator $C_a|_{V_j}=a^j$ satisfies
+\[
+ P_z=C_a(a^\lambda P)C_a^{-1},\qquad
+ P_z(1,s^h)=z^{h/n}P(1,s^h)\quad(n\mid h).
+\]
+Thus the multiplicity of $R_0$ becomes that of $R$. Any semilinear map commuting with $P$, preserving the pieces and fixing $z$ still commutes with $P_z$. The real issue in this twist is that $a$ itself need not be in $E$.
+
+At a place $v\mid\ell\ne p$, apply \eqref{eq:integral} to the geometric cohomology in \eqref{eq:virt}, after scalar extension from $\Q_\ell$ to $E_v$. The height decomposition is already defined over $\Q_\ell$. Every representation over $E_v$ contains $R$ with absolute multiplicity divisible by $\ind(A_R\otimes_E E_v)$. To see this, decompose the semisimple quotient of the finite-dimensional image algebra. The block of $R$ descends since its character has values in $E_v$, and its simple module contains the indicated number of copies after extension. The same divisibility holds for alternating sums. By \eqref{eq:virt} this index is one.
+
+\subsection{A semilinear multiplicity formula}
+Let $k$ be a finite extension of $\Q_p$, let $T/k$ be unramified of degree $t$ and let $\sigma_T$ be relative arithmetic Frobenius. We will use a refinement of Lemma~\ref{lem:det} that retains the Schur class.
+
+\begin{lemma}\label{lem:mult}
+Suppose a group acts on finitely many finite-dimensional $T$-spaces $P_i$, each equipped with a commuting invertible $\sigma_T$-semilinear operator $S_i$. Let $R$ be absolutely irreducible with character in $k$. Suppose that on its isotypic parts in the radical gradeds of all $P_i$ one has $S_i^t=b\,\mathrm{id}$ with a common $b\in k^\times$. For every $m=\sum_i c_i m_R(P_i)$ with $c_i\in\Z$,
+\begin{equation}\label{eq:mult}
+          m\big([A_{R,k}]+[(T/k,\sigma_T,b)]\big)=0\quad\text{in }\Br(k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conjugation by $S_i$ preserves the $T$-image algebra $B_i$ and its Jacobson radical $\mathfrak r_i$. The filtration by $\mathfrak r_i^jP_i$ is stable. Each graded module is semisimple, and remains so after scalar extension in characteristic zero. The $R$-isotypic summand is defined over $T$ and stable under $S_i$ since the character is $k$-valued. Every relation in the $k$-group algebra vanishing on $R$ vanishes on this summand after extension, hence before extension. This supplies an action of $A_{R,k}$.
+
+On a summand of absolute multiplicity $m_{ij}>0$ the scalar field $T$ and $S_i$ act as the cyclic algebra $(T/k,\sigma_T,b)$, commuting with $A_{R,k}$. Their tensor product has degree $t\dim R$ and acts on a $k$-space of dimension $t m_{ij}\dim R$. Its index divides $m_{ij}$ by the simple module dimension formula. Its exponent divides its index. Each $m_{ij}$ thus annihilates the same class. Summing with signs proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:xu}]
+It remains to compute at $p$ and infinity. Fix $v\mid p$ and let $k=E_v$, $u=f(k/\Q_p)$ and $e=e(k/\Q_p)$. Choose $h>0$ divisible by $n$ with $s^h$ trivial on $L$ and $\rec_K(\pi_0)(s^h)=1$. Then $[L_0:\Q_p]\mid fh$, and $R(1,s^h)$ is the scalar
+\[
+                \alpha=z^{h/n}q^{h(n-1)/2}\in E^\times .
+\]
+Choose $t$ with $fh\mid ut$. The unramified extension $T/k$ of degree $t$ contains $L_0$ and its relative arithmetic Frobenius restricts to $\sigma^u$ there. On $T\otimes_{L_0}V_i$ put
+\[
+                S_i(x\otimes y)=\sigma_T(x)\otimes\phi^u y .
+\]
+The matching actions on $L_0$ make this well defined. It commutes with $P_i$ and hence with $(P_i)_z$. On the whole space
+\begin{equation}\label{eq:frobcorr}
+ S_i^t=P_i(1,s^h)^{ut/(fh)}
+      =\left(z^{-h/n}(P_i)_z(1,s^h)\right)^{ut/(fh)} .
+\end{equation}
+Passing to the radical gradeds and then to each $R$ block gives $b=(z^{-h/n}\alpha)^{ut/(fh)}=p^{ut(n-1)/2}$. In particular we have canceled the entire central character value without imposing a unit condition on $z$. The total signed multiplicity is $\pm1$. The local invariant of the cyclic algebra for an arithmetic Frobenius generator is $v_k(b)/t$, with $v_k(p)=e$ \cite[Proposition 2.7]{Xu}. Lemma~\ref{lem:mult} therefore gives
+\begin{equation}\label{eq:inv}
+      \inv_v[A_R]=-\frac{v_k(b)}{t}
+        =-\frac{eu(n-1)}2
+        =\frac{[E_v:\Q_p](n-1)}2\pmod{\Z}.
+\end{equation}
+Only the final sum has been identified with its own negative, because it is two-torsion.
+
+At a complex place the group vanishes. At a real embedding conjugate the data by an extension of the embedding. The normalized correspondence commutes with this operation \cite{Xu}. Remove $|z|^{1/n}$ by positive unramified twists, which preserve the real spans of the images. The new central character takes value $\pm1$ at $\varpi$. Remove the positive half twist on the Weil side as well. Both finite-image characters are real, so the resulting representations are self-dual. By \cite[Theorem A, matrix size one]{PR}, the product of their invariant bilinear-form signs is $(-1)^{n-1}$. A positive sign gives a real model, a negative sign the quaternion class. The sum of real invariants is $(n-1)/2$ modulo $\Z$. The Brauer local-global injection now proves \eqref{eq:xu}.
+\end{proof}
+
+In particular, conditionally on the comparison, the indices of the two image algebras have the same odd part. Their $2$-adic valuations differ by at most one and coincide if either index is divisible by four. Indeed adding $1/2$ in $\Q/\Z$ can only exchange the $2$-parts $1$ and $2$ of an element's order. One then takes the least common multiple over the places. For odd $n$ the two global classes are inverses.

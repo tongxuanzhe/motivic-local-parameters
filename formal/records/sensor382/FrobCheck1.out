@@ -1,0 +1,2 @@
+'OAI.NumberTheory.Transcendence.localSensorInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.checkedOriginalSensor' depends on axioms: [propext, Classical.choice, Quot.sound]

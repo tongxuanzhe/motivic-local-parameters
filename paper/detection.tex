@@ -1,0 +1,37 @@
+\section{Artin twists with prescribed inertia traces}\label{s:detect}
+
+A single irreducible dual test can have the wrong field of inertia traces. Completing its coefficient orbit restores the trace condition, but the added factors could mask a difference. Two unramified twists remove this ambiguity.
+
+\begin{lemma}[Two polynomial comparisons]\label{lem:two}
+Let $P,Q$ be polynomials over a field with constant term one and degree at most $D$. Let $z$ satisfy $z^i\ne1$ for $1\le i\le D$. If $A,B$ are polynomials with $B\ne0$ and
+\begin{equation}\label{eq:two}
+          P(T)A(T)=Q(T)B(T),\qquad
+          P(zT)A(T)=Q(zT)B(T),
+\end{equation}
+then $P=Q$. No degree bound on $A$ or $B$ is required.
+\end{lemma}
+\begin{proof}
+Cross-multiply and cancel $B$ to obtain $P(zT)Q(T)=P(T)Q(zT)$. Set $H=P-Q$, so $H(zT)Q(T)=H(T)Q(zT)$. If $H\ne0$, its first nonzero coefficient $h_i$ has $1\le i\le D$. The coefficient of $T^i$ on the two sides would give $z^ih_i=h_i$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:detect}]
+Write $U=\ker N_V$ and $U'=\ker N_{V'}$. These are semisimple Weil modules. Indeed a power of Frobenius commutes with the finite inertia image, and after splitting by the eigenvalues of this power one can twist each piece to finite image. The same argument gives semisimplicity for tensor products of the Weil parts used below. Purity recovers $V$ from $U$ and the total weight $w$. For each irreducible constituent of $U$ of weight $u$ the corresponding string has length $w-u+1$. Successive inverse Tate twists recover its higher pieces. This follows by the decomposition into monodromy strings, or by applying the primitive decomposition on the monodromy filtration.
+
+If $U\not\simeq U'$, let $\rho$ be a Weil constituent with different multiplicities. Its inertia restriction consists of the distinct members of a Frobenius orbit with multiplicity one. To prove this, first decompose into isotypic subspaces for inertia. Irreducibility makes their orbit transitive. On one type $\sigma$ of orbit length $c$, Frobenius to the power $c$ has the form of an intertwiner on $\sigma$ times an automorphism of the multiplicity space. An eigenline in that space, transported along the orbit, gives a nonzero submodule. Thus its dimension is one. A sufficiently high Frobenius power acts by a nonzero scalar on $\rho$. Twisting $\rho^\vee$ by an unramified character to remove that scalar yields a finite-image representation $\tau_0$.
+
+Take one coefficient conjugate of $\tau_0$ for each additional distinct Frobenius orbit of inertia types in the $\Aut(\C/E)$-orbit. Let $S$ be their direct sum. This is a finite choice on a common finite quotient of inertia. At least one of $V^\vee,(V')^\vee$ contains the initial inertia orbit. Its inertia character is $E$-valued, so its multiplicities are constant under coefficient conjugation. Therefore
+\[
+                   \dim(\tau_0\oplus S)\le N .
+\]
+The completed inertia character is $E$-valued. Take a finite-order unramified $\nu$ such that $z=\nu(F)$ has order greater than $N\dim\tau_0$. Both $\tau_0\oplus S$ and $(\tau_0\otimes\nu)\oplus S$ are permitted tests. Write $P,Q$ for the inverse Euler polynomials of the two tensors with $\tau_0$, and $A,B$ for those with $S$. The second comparison replaces $T$ by $zT$ only in $P,Q$. Equality for both tests gives \eqref{eq:two}, whence $P=Q$.
+
+Undoing the unramified twist of $\rho^\vee$ merely rescales $T$. Since the test has zero monodromy, $P_K(V\otimes\rho^\vee,T)$ is computed on $(U\otimes\rho^\vee)^{I_K}$. The order at $T=1$ equals
+\[
+        \dim (U\otimes\rho^\vee)^{W_K}=\dim\Hom_{W_K}(\rho,U)
+\]
+by Frobenius semisimplicity. Equality of the polynomials contradicts the choice of $\rho$. Thus $U\simeq U'$ and purity gives $V\simeq V'$.
+\end{proof}
+
+\begin{remark}
+The two tests above depend on a proposed pair of parameters. The theorem is an injectivity statement for the entire family of bounded-rank tests. It does not select two universal twists. A rational inertia character on a test also need not supply a rational model of its full Weil action. In the family below an extremal test will have such a model.
+\end{remark}

@@ -1,0 +1,77 @@
+\section{The geometric input at the residue characteristic}\label{s:geometry}
+This section gives a proposed verification of Hypothesis~\ref{hyp:cr}. It isolates two comparisons for scrutiny. One concerns an equivariant finite-level truncation, the other the action of descent on a weight complex. All uses of the transfer identity below retain Hypothesis~\ref{hyp:cr} explicitly.
+
+\subsection{Heights and finite-level truncation}
+Fix the single level $J$ of \eqref{eq:virt} and a single $\ell\ne p$. Choose a height-$n$ framing formal module over $\F_q$ for which $\Pi:x\mapsto x^q$ satisfies $\Pi^n=[\varpi]$. One construction takes the reduction of the Lubin--Tate formal module for the unramified degree-$n$ extension with defining series $\varpi X+X^{q^n}$, retaining only the $\OO_K$-action. Uniqueness for this series gives the descent of the law and the $\OO_K$-action. An automorphism commuting with $[\varpi]$ has coefficients fixed by $q^n$-power Frobenius. Thus the framing units are defined over $\F_{q^n}$.
+
+Over $\breve K$ write the framing quasi-isogeny as $\rho_{\rm fr,0}\Pi^j$. On taking the central quotient, $j$ is read modulo $n$. At height $j$ the action of $b\in D^\times$ shifts to $j+v_D(b)$ with residual framing unit
+\begin{equation}\label{eq:unit}
+                         \Pi^j b\Pi^{-j-v_D(b)}\in\OO_D^\times .
+\end{equation}
+The arithmetic descent datum in \cite[Section 3.1]{MieParity} precomposes with $\Pi^{-1}$. This accounts for the shift $j\mapsto j-1$, leaving ordinary descent of the height-zero deformation and its level structures. After $n$ steps the shift is central and trivial in the quotient. More explicitly the height-zero deformation functor of the chosen framing object and its Drinfeld level structures are defined over the ground ring. Over the degree-$n$ unramified extension take $n$ copies and descend by cyclic permutation. Formula \eqref{eq:unit} commutes with the descent, since conjugation by $\Pi$ raises the coefficients of a unit to the $q$th power. This produces the finite-level space over $K$ with its $D^\times$ action. No effectivity for the unquotiented infinite tower is required.
+
+\heading{The truncation comparison}
+We require a smooth quasi-compact separated open $Y\subset X_J$ stable under $D^\times$ and the indicated descent, with natural isomorphisms
+\begin{equation}\label{eq:trunc}
+          H_c^i(Y_C,\Q_\ell)\longrightarrow H_c^i(X_{J,C},\Q_\ell)
+                          \quad\text{for every }i.
+\end{equation}
+A candidate at height zero is the finite union $V_r^{\rm ad}$ of cells in \cite[Section 2, Remark 3.4 and Proposition 3.5]{Shen} for large $r$. The maps required are extension of supports for adic opens. The stabilization statement is essential here. Equality of fixed point counts alone would be insufficient. The standard vertex can be chosen as centre by taking a regular elliptic unit in $J$ sufficiently close to the identity in an integral unramified torus and a regular elliptic framing unit. These choices have both valuations zero.
+
+Here is the equivariance check needed for this use of the cells. The Gross--Hopkins domain is defined by semistability of the deformed group, or by the Newton polygon inequalities in the proof of \cite[Proposition 3.5]{Shen}. Its inverse image $\mathcal D_J$ is preserved by framing units and by ordinary descent after removal of the height shift. Each cell has the form $T\Pi^{-i}\mathcal D_J$, with $T$ a Hecke correspondence. Hecke correspondences commute with the framing group and descent, and $\Pi$ normalizes the units. Hence the height-zero cells are preserved by the units and ordinary descent. The same truncation on all $n$ pieces is preserved under \eqref{eq:unit}. If \eqref{eq:trunc} is taken in this natural form it is simultaneously equivariant for $\HH$. An alternative construction by the ideal of definition is given in Appendix~\ref{s:tubes}.
+
+\subsection{A virtual crystalline representation}
+Set $d_0=n-1$. Use rational rigid analytic motives, with $M(Y)$ covariant, and put
+\[
+                         M=M(Y)(-d_0)[-2d_0].
+\]
+The object is compact. For a right action $f_b$ use the morphism $M(f_{b^{-1}})$. The homological realization of $M(Y)$ is the dual of ordinary cohomology by \cite[Theorem 3.2 and the following calculation]{BamV}. Smooth Poincaré duality for $\ell\ne p$ identifies the dual with $R\Gamma_c(Y_C,\Q_\ell)(d_0)[2d_0]$. See \cite[Section 1]{LRZ} for the prime-to-residue-characteristic duality input and \cite[Section 1]{Wu} for finiteness. Hence the above conventions give the required action $f_b^*$ on compact supports. We use Huber compact supports for opens with boundary.
+
+For a local field $F$ let $\xi_F$ denote the good reduction functor on rational motives of the residue field, and $\mathrm{RigDA}_{\rm gr}(F)$ the localizing subcategory it generates. Membership allows unipotent degeneration. We use the following properties.
+\begin{enumerate}
+\item A compact object enters this subcategory after a finite Galois extension. Pullback preserves these subcategories along finite extensions, and smooth pushforward does so along unramified extensions \cite[Lemma 4.5 and Proposition 4.16]{Cao}.
+\item On compact objects the weight structure is bounded and the homotopy category of its heart identifies under $\xi_F$ with rational Chow motives \cite[Proposition 4.25]{BGV}. Finite base change is weight-exact. The resulting weight complex commutes with residue-field base change and with field isomorphisms by the universal property of the weight complex \cite[Remark 3.13 and Construction 3.14]{Cao}. Both compositions have the same functor on the heart.
+\item On the heart the $\ell$-adic realization of $\xi_F C'$ is the unramified inflation of the finite-field realization of $C'$, functorially in correspondences. This is the restriction of the comparison in \cite[Example 2.8 and Corollary 4.19]{BinV} and \cite[Remark 4.61]{BGV}. At torsion level the rigidity equivalence reduces this assertion to the small étale sites. A finite étale residue-field set is sent to the generic fibre of its unique unramified lift. The resulting inflation is natural on these generators, extends by sheafification and colimits, and passes to compatible $\ell$-power systems and rational coefficients.
+\end{enumerate}
+
+Take $L/K$ as in Hypothesis~\ref{hyp:cr}, large enough that $M_L$ lies in the good reduction subcategory. Write
+\begin{equation}\label{eq:cr}
+ C_L^\bullet\in K^b(\operatorname{Chow}(k_L,\Q)),\qquad
+                 V_{a,j}=H^a\big(H^j_{\rm cris}(C_L^\bullet)\big)
+\end{equation}
+for its weight complex and the rational crystalline cohomology of its rows. The covariant convention realizes $M(Z)^\vee$ as the ordinary cohomology of a smooth projective $Z$. The spaces in \eqref{eq:cr} are finite-dimensional over $L_0$ and only finitely many occur. They carry an invertible $\sigma$-semilinear crystalline Frobenius $\phi$. The $D^\times$ action is linear. For $\gamma\in\Gal(L/K)$, transport to the conjugate complex and apply descent to return. This gives a semilinear action. Taking row cohomology turns chain homotopies into actual equalities of maps. The actions commute by functoriality of crystalline realization for correspondences and base change. On the Tate line $(-1)$ the operator is $p\sigma$.
+
+The open and closed height projectors are defined over the unramified degree-$n$ extension. Thus $\phi$ preserves the pieces, and $D^\times$ and Galois transport permute them as in \eqref{eq:integral}. This can be checked on the projectors before realization, using the inverse in $M(f_{b^{-1}})$. The signs in \eqref{eq:cr} are $(-1)^{a+j}$. These are the terms of the second page in the arithmetic Hyodo--Kato weight description of \cite[Construction 5.12 and Proposition 5.14]{Cao}. Working directly with this page avoids reconstructing extensions between its graded pieces.
+
+\subsection{A field for an individual Weil element}
+A useful device avoids extracting roots from power traces.
+\begin{lemma}\label{lem:field}
+For $w\in W_K$ with $d(w)=r>0$ and any finite Galois $L/K$, there is a finite $F/K$ such that
+\[
+       w\in G_F,\qquad f(F/K)=r,\qquad FL/F\ \text{is unramified}.
+\]
+If $M_L$ is in the good reduction subcategory then so is $M_F$.
+\end{lemma}
+\begin{proof}
+Let $D_w$ be the fixed field of the closed subgroup generated by $w$. Its restriction to the absolute Galois group of the residue field is injective. In fact the surjective map from $\widehat{\Z}$ to this subgroup followed by restriction to $\widehat{\Z}$ is multiplication by $\pm r$, which is injective. Thus $D_wK^{\rm nr}=\bar K$, and $D_w\cap K^{\rm nr}$ is the unramified degree-$r$ extension. Take a finite subextension $F$ of $D_w$ containing that extension and sufficiently many elements to express generators of $L$ inside $FK^{\rm nr}$. This proves the field claims.
+
+The pullback $M_{FL}$ is in the good reduction subcategory. For the unramified finite étale map from $FL$ to $F$, smooth pushforward is also ordinary pushforward. The composite of the unit and trace is multiplication by $[FL:F]$. Thus $M_F$ is a summand of a good reduction generated object over rational coefficients.
+\end{proof}
+
+\subsection{Trace comparison with an automorphism}
+For $b\in D^\times$, $w$ of positive degree $r$, use the field of Lemma~\ref{lem:field} and put $Q=q^r$. Over $FL$ the complexes from $L$ and $F$ both compute the weight complex of $M_{FL}$. When extending scalars to $(FL)_0$, extend $\phi$ on coefficients by $\sigma$ and $g_w$ by $\sigma^{-fr}$. Their product $g_w\phi^{fr}$ is the extension of the original linear operator. In the $F$ model the descent of $w$ acts on the extra coefficients alone. The same product is now the extension of $\phi^{fr}$, and the automorphism $b$ is unchanged.
+
+Let $B^\bullet$ be any chain representative of $b$ on $C_F^\bullet$. Use the finite-field Frobenius correspondence $\mathscr F_Q$, acting as pullback of $Q$th powers on cohomological generators, by $Q$ on $(-1)$, and by the inverse transpose on duals. Frobenius is invertible with rational coefficients by the degree formula for pushforward. The comparison required is
+\begin{equation}\label{eq:tracecompare}
+\begin{aligned}
+ \sum_{a,j}(-1)^{a+j}\Tr P_{a,j}(b,w)
+ &=\sum_a(-1)^a\operatorname{Tr}_{\rm Chow}(B^a\mathscr F_Q\mid C_F^a)\\
+ &=\sum_i(-1)^i\Tr(bw\mid H_c^i(Y_C,\Q_\ell)).
+\end{aligned}
+\end{equation}
+The middle quantity is a rational number. The first equality uses the alternating trace identity on each bounded row, followed by preservation of categorical trace by a symmetric monoidal realization. For the second equality use the same trace on the étale rows. On the first page of the weight spectral sequence $w$ acts on $H^j_\ell(C_F^a)$ as geometric $Q$-Frobenius by the heart comparison. A change of chain representative acts by zero on the next page. Functoriality from that page and bounded convergence preserve the total alternating trace up to the abutment \cite[Remark 3.32 and Examples 4.35--4.36]{BGV}. No independence of ranks of differentials is used.
+
+After identifying algebraic closures of the coefficient fields with $\C$, for each $(b,w)$ substitute $ws^j$ for $w$. Equality holds for $j$ sufficiently large. The difference satisfies a linear recurrence with nonzero constant coefficient because it is a finite sum of traces of powers of invertible matrices multiplied by fixed matrices. It therefore vanishes at $j=0$. Equality of virtual characters gives equality of semisimplified virtual representations. For an arbitrary abstract group this follows by taking the finite-dimensional algebra generated on the direct sum, factoring out its radical and using linear independence of simple characters there. In particular the argument does not presume smoothness of the crystalline $D^\times$ action. Combining \eqref{eq:tracecompare}, \eqref{eq:trunc} and \eqref{eq:virt} yields exactly the signed multiplicity of Hypothesis~\ref{hyp:cr}.
+
+\heading{Status of the comparison}
+The proposed argument uses the natural equivariant form of \eqref{eq:trunc} and the compatibility of the weight and realization functors with the descent maps in \eqref{eq:tracecompare}. These are the two points to check when using this construction. It computes a virtual crystalline object at one level. It supplies neither a comparison for the entire infinite tower nor a computation for every other division algebra of invariant $t/n$. For example, an exterior power of a Weil parameter can be reducible, so one cannot apply Lemma~\ref{lem:mult} to it as if it were simple.

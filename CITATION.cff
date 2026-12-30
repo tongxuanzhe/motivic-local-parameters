@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research preprint."
+title: "Fields of definition and finite detection of local parameters"
+type: software
+authors:
+  - name: "tongxuanzhe"
+repository-code: "https://github.com/tongxuanzhe/motivic-local-parameters"
+date-released: "2026-12-31"
+version: "1.0"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "tongxuanzhe"
+  title: "Fields of definition and finite detection of local parameters"
+  year: 2026
+  month: 12
+  notes: "Research preprint"
+  url: "https://github.com/tongxuanzhe/motivic-local-parameters/blob/main/LocalParameters.pdf"

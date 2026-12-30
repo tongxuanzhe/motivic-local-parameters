@@ -1,0 +1,122 @@
+\section{Analytic consequences under explicit hypotheses}\label{s:analytic}
+We finish by spelling out the implications for an individual pure summand. There are two separate issues. The arguments in Section~\ref{s:global} can identify the local polynomials in a proposed completion. They give no square-root cancellation in a prime sum. We record precisely where such an estimate, or corresponding spectral data, would enter. Neither input is proved here.
+
+\subsection{From the ambient cohomology to its summands}
+Let $B=H^j(Y)$ for $Y/k$ smooth projective and $j\ge0$. Consider a motivated idempotent on $B^{\oplus a}$ with number field coefficients, in the sense of André \cite{Andre}. The following finite-dimensional observation describes one sufficient good-place comparison. Let $D=\End(B)$ in that semisimple category, with centre $\prod_i E_i$. Assume its actions commute with the realization of Frobenius, and that the determinant polynomials on each central summand, taken over $E_i$, are common across realizations away from one finite set. These are hypotheses on the ambient object. At the coefficient characteristic the operator intended here is the linearized crystalline Frobenius. A lift of geometric Frobenius acting on the $p$-adic representation would give a different comparison problem \cite{BMS}.
+
+Over an algebraically closed field each split factor of $D$ is a matrix algebra $M_r$. Its module is $S\otimes H$, where $S$ is the natural $r$-dimensional simple module, and the commuting operator is $1\otimes F_H$. The known polynomial is $\det(1-TF_H)^r$. Its $r$th root with constant term one is unique, by comparing the first coefficient of a possible difference. On $a$ copies an idempotent acts on $S^{\oplus a}$ with a rank $b$ determined by that split embedding of the algebra. Its determinant polynomial on the image is $\det(1-TF_H)^b$. Multiplying over split factors and permuting them by coefficient conjugation gives the polynomial over the idempotent's coefficient field. Thus the one exceptional set works for all these projectors. Establishing the assumed central comparison, including its crystalline meaning, is additional work.
+
+For the analytic argument let $V=\Ind_k^\Q B$ have rank $d>0$. Fix a coefficient realization. Off a finite set $S$ of rational primes suppose the geometric Frobenius polynomials are integral and all roots in eigenvalue convention have modulus $p^{j/2}$. The same condition on absolute values holds for every subquotient. Normalize each eigenvalue by $p^{-j/2}$. For a representation $U$ of weight $j$ write $a_p(U)$ for its normalized trace, $L^S(U,s)$ for its normalized partial Euler product, and $m_U$ for the multiplicity of the trivial representation in $U(j/2)^{\rm ss}$ if $j$ is even, zero otherwise. For tensor expressions use their own weights.
+
+\begin{proposition}[One ambient estimate]\label{prop:ambient}
+Take $V_*$ containing $V$ as a direct summand of common weight $j$, and assume
+\begin{equation}\label{eq:prime}
+ A(x)=\sum_{p\le x,\ p\notin S}a_p(V_*)\log p
+             =m_{V_*}x+O(\sqrt x\log^2(2x)).
+\end{equation}
+For every simple constituent $U$ of $V_*$ suppose $(s-1)^{m_U}L^S(U,s)$ extends holomorphically to $\Re s>1/2$. Then for every subquotient $M$ of any finite sum of copies of $V$,
+\[
+                 (s-1)^{m_M}L^S(M,s)
+\]
+extends holomorphically and without zeros to the same half-plane.
+\end{proposition}
+\begin{proof}
+Put $m=m_{V_*}$, $H=(s-1)^mL^S(V_*,s)$, and denote the normalized eigenvalues by $u_{p,i}$. For $\Re s>1$ separate the first powers from the logarithmic derivative. Abel summation gives
+\begin{equation}\label{eq:logd}
+ -\frac{H'}{H}(s)=m+s\int_1^\infty(A(x)-mx)x^{-s-1}\,dx
+    +\sum_{p\notin S}\sum_{b\ge2}\sum_i u_{p,i}^b(\log p)p^{-bs}.
+\end{equation}
+The constant is $ms/(s-1)-m/(s-1)$. The integral is locally normally convergent for $\Re s>1/2$ by \eqref{eq:prime}. On a compact set there with left edge $\sigma_0$, the remaining series is dominated by a constant times $\sum_p(\log p)p^{-2\sigma_0}$. Take a primitive of the negative right side in the simply connected half-plane and exponentiate, fixing the value at $2$. This extends $H$ without zeros, including at $1$. The product of the assumed holomorphic functions over a composition series equals $H$ by continuation. Each is therefore nowhere zero. Taking subquotients changes only multiplicities in this product.
+\end{proof}
+
+Here is a choice of $V_*$ if an external integral-trace estimate requires the exact growth exponent on a density-one set. For $E_0:y^2=x^3-x$ put
+\[
+ V_*=\begin{cases}
+ V\oplus\Q_\ell(-j/2)^{\oplus(d+1)},&j\text{ even},\\
+ V\oplus\big(H^1(E_0)(-(j-1)/2)\big)^{\oplus c},
+               &j\text{ odd},\quad c=\lfloor d/2\rfloor+1 .
+ \end{cases}
+\]
+Its rank is at most $2d+2$. The trace of arithmetic Frobenius on $V_*^\vee$ is the geometric trace on $V_*$. In even weight the extra terms leave modulus at least $p^{j/2}$ after any cancellation. In odd weight choose $d/c<b<2$. CM equidistribution \cite{Suth} gives a positive density set on which $|a_p(E_0)|>b$, in normalized notation. There the full modulus before normalization is at least $(cb-d)p^{j/2}$. Such a set meets every density-one set in an unbounded set. The minimal growth exponent is consequently $j/2$. An unnormalized weighted prime sum with main term $m x^{1+j/2}/(1+j/2)$ and error $O(x^{(j+1)/2}\log^2(2x))$ implies \eqref{eq:prime} by partial summation against $x^{-j/2}$. The two main contributions are $mx/(1+j/2)$ and $m(j/2)x/(1+j/2)+O(1)$. This calculation verifies the choice of representation and the normalization. It does not establish the estimate.
+
+\subsection{A separate boundary argument}
+There is a weaker input sufficient to check the pole multiplicity in another coefficient realization. Let $V$ now be an absolutely irreducible representation over $\Q$ of weight $w$, with algebraically closed coefficient field of characteristic zero and a fixed embedding for its traces. Assume purity off $S$ and meromorphic continuation near $\Re s=1$ with
+\begin{equation}\label{eq:poleupper}
+                  (s-1)^{m_U}L^S(U,s)\quad\text{holomorphic there}
+\end{equation}
+for $V,V^\vee$, the direct summands of $\End V$ and $V\otimes\End V$, and also $V^{\otimes2}$ in rank one. Then
+\begin{equation}\label{eq:boundary}
+       -\ord_{1+it}L^S(V,s)=\one_{\{t=0\}}m_V\qquad(t\in\R).
+\end{equation}
+
+\begin{proof}
+Write $\mathbb E_\sigma$ for averaging over $p\notin S$ with weights $p^{-\sigma}$ normalized to sum to one, $\sigma>1$. The denominator is $\log(1/(\sigma-1))+O(1)$ from the logarithm of $\zeta$. Higher prime powers in the Euler logarithm are bounded. A local holomorphic unit has a bounded logarithm along a short radial segment, with a constant integral multiple of $2\pi i$ accounting for the branch. Consequently
+\[
+ \nu(U,t)=\lim_{\sigma\downarrow1}\mathbb E_\sigma a_p(U)p^{-it}
+     =-\ord_{1+it}L^S(U,s)\in\Z,\qquad
+                  \nu(U,t)\le\one_{\{t=0\}}m_U.
+\]
+A Tate line follows from the classical boundary theorem for $\zeta$. Otherwise suppose $\nu(V,t)<0$. The algebraic monodromy group has trivial connected unipotent radical, since its fixed vectors are nonzero, invariant by normality, and hence all of $V$. Complete reducibility in characteristic zero and averaging over components give semisimplicity of the tensor expressions. Schur's lemma gives $m_{\End V}=1$. Set $x_p=a_p(V)p^{-it}$. By purity and Cauchy--Schwarz,
+\[
+ 1\le|\nu(V,t)|^2\le\lim_{\sigma\downarrow1}\mathbb E_\sigma|x_p|^2
+             =\nu(\End V,0)\le1 .
+\]
+Thus $\nu(V,t)=-1$ and $\mathbb E_\sigma|x_p+1|^2\to0$.
+
+For $\dim V>1$, put $A=\End_0 V$. It has no trivial constituent and $\nu(A,0)=0$. Evaluation $V\otimes A\to V$ is onto, since a matrix unit off the diagonal acts nontrivially. Let $B$ be its kernel. If $t=0$, $w$ is even and $V\otimes A$ contains a Tate line, then $A$ contains $V^\vee(-w/2)$. This has average $-1$, and the complement has average at most zero by \eqref{eq:poleupper}, contradicting $\nu(A,0)=0$. Odd weight admits no Tate line. Thus $\nu(B,t)\le0$ also when $t=0$, and
+\[
+  \nu(V\otimes A,t)=\nu(V,t)+\nu(B,t)\le-1 .
+\]
+On the other hand $x_p(|x_p|^2-1)$ has limiting average zero, since $|x_p|\le\dim V$ and $\big||x_p|^2-1\big|\le(\dim V+1)|x_p+1|$.
+
+In rank one the same mean-square limit gives $\nu(V^{\otimes2},2t)=1$, so $t=0$ and $V^{\otimes2}\simeq\Q_\ell(-w)$. Evaluation at complex conjugation makes $w$ even. Now $V(w/2)$ is a nontrivial quadratic character, with average zero by Chebotarev, again a contradiction. This proves \eqref{eq:boundary}. Orders add over a composition series without assuming the full representation is semisimple.
+\end{proof}
+
+\subsection{Completion, Tate factors and the phase}
+For a pure summand $M$ over $k$ let $A$ be the conductor including the discriminant in \eqref{eq:indpoly}. Let $L(s)$ denote the unitary finite part, $G(s)$ the archimedean product in the same coordinate, and $m$ the multiplicity in \eqref{eq:tate}, taken to be zero for odd weight. In this notation the original variable is $s+w/2$. Write
+\[
+ X(s)=[s(s-1)]^m A^{s/2}G(s)L(s).
+\]
+If Proposition~\ref{prop:ambient} applies to the induced representation, every omitted normalized local root has modulus at most one, and the real gamma shifts are nonnegative, then $X$ is holomorphic and nonzero in $\Re s>1/2$. Indeed none of the restored factors has a singularity or zero there, and $s^m$ is nonzero there. With an entire continuation and a reflection to a dual satisfying the same hypotheses, there are no zeros in $\Re s<1/2$ either. This is a conditional implication. In particular the analytic content of \eqref{eq:prime} cannot be replaced by qualitative equidistribution.
+
+There is a useful independent way to specify exactly the information required of a spectral construction. Suppose it supplies a locally finite multiset of real $t$ with nonnegative integral multiplicities $a(t)$, $\sum_{t\ne0}a(t)/t^2<\infty$, and a comparison on $\Re s>1$ of the form
+\begin{equation}\label{eq:spec}
+ \begin{aligned}
+  X(s)&=C e^{i\theta z}P(z),\qquad z=s-\tfrac12,\quad C\ne0,\quad\theta\in\R,\\
+  P(z)&=z^{a(0)}\prod_{t\ne0}
+        \left[\left(1-\frac{z}{it}\right)\exp\!\left(\frac{z}{it}\right)\right]^{a(t)} .
+ \end{aligned}
+\end{equation}
+This comparison must use the actual factors, including the scale $A$. The product converges locally normally after the finitely many nearby zeros are set aside. It gives an entire continuation, nonzero at both $0$ and $1$, with precisely the prescribed zeros on the central line. Thus the completed function before multiplication by $[s(s-1)]^m$ has pole order exactly $m$ at both ends. Termwise conjugation gives
+\begin{equation}\label{eq:specphase}
+       X(s)=\eta_{\rm sp}\overline{X(1-\bar s)},\qquad
+            \eta_{\rm sp}=(-1)^{a(0)}C/\overline C .
+\end{equation}
+The factor $e^{i\theta z}$ is unchanged by the reflected conjugation.
+
+For completeness the growth is determined by the archimedean degree $d=[k:\Q]\rk M$. Take real parts of the logarithmic derivative at $s=1/2+\sigma$, $\sigma\ge2$. The exponential and the compensators have zero real derivative, while Stirling's formula and the absolutely convergent prime powers give
+\[
+              \sum_t a(t)\frac{\sigma}{\sigma^2+t^2}
+                    =\frac d2\log\sigma+O_M(1).
+\]
+Taking $\sigma=T$ shows $\sum_{|t|\le T}a(t)\ll_M T\log(2+T)$. On $|z|\le R$, the terms with $|t|>2R$ contribute $O(R^2/t^2)$ per copy to the logarithm of the modulus. The remaining nonzero terms contribute at most $\log(1+R/|t|)+R/|t|$ each. Partial summation yields an upper bound $O_M(R\log^2(2+R))$ for the logarithm of the maximum modulus. Along the positive real axis the leading term is $(d/2)\sigma\log\sigma$, giving order exactly one for $d>0$.
+
+The rational induction of a Tate line over $k$ is the permutation representation $\Ind_k^\Q\one$ after normalization. Thus the factor to remove per such line is
+\[
+                \xi_k(s)=s(s-1)\Lambda_k(\one,s),
+\]
+the completed Dedekind function. If \eqref{eq:spec} is supplied also for $\xi_k$ and the construction is additive on the indicated semisimple decomposition, then $a(t)=m a_k(t)+a^\circ(t)$ with $a^\circ(t)\ge0$. Cancelling the canonical products proves that $X/\xi_k^m$ is entire of order at most one with central zeros only. This step needs the stated additivity or an actual splitting with compatible factors. The rule $V\mapsto(\ker N_V)^I$ is not generally exact.
+
+Finally put $\operatorname{ph}(u)=u/|u|$ for $u\ne0$. The two values $X(1/4)$ and $X(3/4)$ in \eqref{eq:spec} are nonzero. Since $G$ is positive there and the two polynomial factors have the same sign, \eqref{eq:specphase} gives
+\begin{equation}\label{eq:phasepoint}
+          \eta_{\rm sp}=\operatorname{ph}\big(L(3/4)L(1/4)\big).
+\end{equation}
+These are continued values. The product comes from conjugation in \eqref{eq:specphase}. To identify this number with a specified product of Deligne constants, one possible additional input is a single calibrated equation. For $b\ge0$ let $H(s)=[s(s-1)]^bG(s)L(s)$ and $H^\vee(s)=\overline{H(\bar s)}$ in the normalized coordinate. Suppose one has
+\[
+        H(3/4)=\epsilon(3/4)\,H^\vee(1/4),\qquad
+        \epsilon(3/4)=A^{-1/4}W_\infty\prod_p W_p ,
+\]
+with the actual unitary local root numbers. Taking phases gives $\eta_{\rm sp}=W_\infty\prod_p W_p$ independently of $b$. The induction calculation in Section~\ref{s:global} then returns the phase over $k$. Obtaining the calibrated equation from an assumed arithmetic functional equation uses that assumption in full at one argument. Formula~\eqref{eq:phasepoint} on its own supplies no arithmetic identification of the phase.
+
+\heading{Scope of the conclusions}
+The local constructions, the finite reconstruction tests, and the tensor growth formula can be applied without a general theorem on motivic zeros. The analytic deductions require either estimates and continuation of the strength stated above or a full comparison such as \eqref{eq:spec}. Establishing either package for arbitrary pure motives remains outside the results of this paper.

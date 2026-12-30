@@ -1,0 +1,102 @@
+\thispagestyle{opening}
+\front{ARITHMETIC GEOMETRY \quad / \quad RESEARCH PREPRINT}
+\vspace{3mm}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}Fields of definition and finite detection\\[1.2mm]of local parameters\par}
+\vspace{2mm}
+\noindent{\large tongxuanzhe}\hfill{\small 31 December 2026}\par
+\vspace{2.6mm}
+\noindent{\color{sea}\rule{\linewidth}{.9pt}}\par
+\begingroup\small
+\noindent\textbf{Abstract.}
+A rational Weil character can require arbitrarily many copies before it admits rational matrices. We prescribe these multiplicities at any finite set of primes on a single absolutely simple Jacobian over $\Q$, with full symplectic similitude monodromy at every coefficient prime. We determine all coefficient fields over which a given number of copies descends. We then prove that Artin twists of rank at most $N$ with prescribed rationality of their inertia traces determine a pure parameter of rank $N$ and fixed weight. For $N=\varphi(7^a)$ we construct a pair of abelian varieties for which this bound is exact, even if smaller twists may use conductors and local constants. The unrestricted threshold is $N/2$. Over every finite extension of $\Q_2$ this latter threshold equals the rational descent multiplicity of one member. We also give a conditional calculation of the Brauer class of a supercuspidal transfer paired with its normalized Langlands parameter. The argument identifies the geometric comparisons needed at the residue characteristic.
+\par\smallskip
+\noindent\textbf{Keywords.} Weil--Deligne representations, Schur index, hyperelliptic curves, Jacobi sums, local converse problems, monodromy.
+\par\endgroup
+\medskip
+\section{Introduction}\label{s:intro}
+Consider the two polynomials
+\[
+                 1-2T^3+8T^6,\qquad 1+5T^3+8T^6 .
+\]
+They occur at $2$ after twisting the first cohomology of two abelian threefolds by the same rational Artin representation of dimension six. Before twisting, both Euler polynomials are $1$. Every twist of dimension less than six whose inertia trace is rational gives identical Euler factors, conductors and local constants for the two threefolds. A complex twist of dimension three already distinguishes them. One of the original parameters admits rational matrices. The other requires three copies.
+
+This example illustrates two losses of information. Taking inertia invariants discards part of the representation. The field of character values can conceal an obstruction to descent. We measure the two losses separately, and compute them together on a family of geometric examples. The link between them is the action of Frobenius on the inertia eigenspaces.
+
+\heading{Conventions}
+Let $K$ be a nonarchimedean local field of characteristic zero with residue cardinality $q$. Write $I_K\subset W_K$ for its inertia and Weil groups. Our Frobenius $F$ is geometric, with $|F|=q^{-1}$. We consider Frobenius-semisimple complex Weil--Deligne representations $V=(r,N_V)$ with finite inertia image and
+\[
+       r(w)N_V r(w)^{-1}=|w|N_V,\qquad
+       P_K(V,T)=\det(1-T\,r(F)\mid(\ker N_V)^{I_K}).
+\]
+The letter $T$ is an indeterminate. The local $L$-factor is $P_K(V,q^{-s})^{-1}$. We use geometric cohomology without unitary normalization, so $\Q_\ell(-1)$ has Frobenius eigenvalue $q$. A parameter is pure of weight $w$ if its monodromy-graded pieces of index $j$ have weight $w+j$. A length $h$ string has successive weights $w-h+1,w-h+3,\ldots,w+h-1$, with its lowest piece in the kernel of monodromy.
+
+Fix an embedding of a number field $E$ in $\C$. An $E$-model of $V$ is an $E$-space carrying both operators, including the action of the whole Weil group, whose scalar extension is isomorphic to $V$. Write
+\[
+ b_E(V)=\min\{r\ge1: V^{\oplus r}\text{ admits an }E\text{-model}\},
+\]
+with value $\infty$ for the empty set. At a rational prime $p$ let $D_p(C)$ be the local parameter of $H^1$ of a smooth proper curve $C/\Q$. The same notation applies to an abelian variety. The usual compatibility for the standard linear representation of an abelian variety, including the realization at the residue characteristic, is recalled in \cite{KZ}. Rationality of all Weil traces is a statement about isomorphism classes. A simultaneous field of definition in this paper allows different choices of basis at different places.
+
+\subsection{Three results on descent and detection}
+
+\begin{mainthm}[Prescribing local descent]\label{th:global}
+Let $S$ be a finite set of rational primes. For $p\in S$ prescribe integers $n_p\ge2$ and put
+\[
+ g_{p,n}=\left\lfloor\frac{p^n-2}{2}\right\rfloor,\qquad
+ L=\lcm_{p\in S} n_p,
+\]
+where the empty least common multiple is one. For every
+$g\ge\max(\{2\}\cup\{g_{p,n_p}:p\in S\})$
+there exist infinitely many hyperelliptic curves $C/\Q$ of genus $g$ with pairwise geometrically nonisogenous Jacobians $J$ such that the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\End_{\bQ}(J)=\Z$, and the algebraic monodromy group at every $\ell$ is $\GSp_{2g,\Q_\ell}$.
+\item All local Weil characters are rational. Outside $S$ the curve is semistable and $b_{\Q}(D_p(C))=1$.
+\item For $p\in S$, the parameter $D_p(C)^{\oplus r}$ has an $E$-model precisely when
+\begin{equation}\label{eq:criterion}
+\begin{aligned}
+ n_p&\mid r[E_\lambda:\Q_p]\quad\text{for every }\lambda\mid p,\\
+ E&\text{ has no real place if }n_p\text{ is even and }r\text{ is odd}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+In particular $b_{\Q}(D_p(C))=n_p$ at the prescribed primes. Both the minimum simultaneous rational multiplicity and the minimum degree of a simultaneous field for one copy are $L$.
+\end{mainthm}
+
+For instance, take $n_2=3$ and $n_3=2$. Both local prototypes have genus three. A single genus-three Jacobian can have these two distinct obstructions, with simultaneous minimum six. Each local obstruction concerns the full pair $(r,N_V)$.
+
+An Artin test is a finite-image complex representation of $W_K$ with zero monodromy. A test has $E$-valued inertia trace if its character takes values in $E$ on $I_K$. There is no condition on the other cosets of inertia.
+
+\begin{mainthm}[Detection with restricted coefficients]\label{th:detect}
+Let $V,V'$ have the same rank $N$ and the same pure weight, with $E$-valued inertia traces. If
+\[
+             P_K(V\otimes\tau,T)=P_K(V'\otimes\tau,T)
+\]
+for every Artin test $\tau$ of rank at most $N$ with $E$-valued inertia trace, then $V\simeq V'$.
+\end{mainthm}
+
+The next theorem both proves sharpness and identifies an exact descent invariant. With arbitrary tests we allow nonzero monodromy, and compare local constants using the same nontrivial additive character and Haar measure.
+
+\begin{mainthm}[A geometric equality of thresholds]\label{th:sharp}
+Set $m=7^a$, $d=3\cdot7^{a-1}$ and $N=2d$, where $a\ge1$. There are $\Q$-simple abelian varieties $A,B$ of dimension $d$ over $\Q$, with $A$ absolutely simple, whose parameters $X,Y$ at $2$ have rational characters, identical inertia restrictions, identical determinants and zero monodromy.
+
+For a finite extension $K/\Q_2$ of ramification index $e$ and residue degree $f$ put $m'=m/\gcd(m,e)$ and $t=\ord_{m'}(2^f)$, with $\ord_1=1$. Then
+\begin{equation}\label{eq:cost}
+ b_\Q(X|_{W_K})=t,\qquad b_\Q(Y|_{W_K})=1 .
+\end{equation}
+The least rank of a complex test distinguishing the Euler polynomials over $K$ is $t$. For $m'>1$ the least rank under the additional $E$-valued inertia trace condition is
+\begin{equation}\label{eq:group}
+ \left|\left\langle 2^f,\,
+ \Gal\big(\Q(\zeta_{m'})/(E\cap\Q(\zeta_{m'}))\big)
+                  \right\rangle\right|
+ \quad\text{in }(\Z/m'\Z)^\times .
+\end{equation}
+This latter bound is attained by an Artin test with an $E$-model. Strictly below either threshold all the corresponding tests give equal Euler factors, Artin conductors, $\epsilon$-factors and $\gamma$-factors. The untwisted factors differ exactly when $m\mid e$.
+\end{mainthm}
+
+Over $\Q_2$ the thresholds are $d$ and $2d$ for unrestricted and rational inertia traces. The latter is attained by a global rational Artin representation. The two original parameters are reducible over $\C$.
+
+\subsection{Context and scope}
+Dokchitser and Dokchitser \cite{DD} recover Weil representations from Euler factors over all finite extensions. Jacquet and Liu \cite{JL} treat unrestricted twists in the local converse theorem for generic representations of $\GL_N$. Adrian \cite{Adrian} constructs sharp supercuspidal examples in large residue characteristic. Our coefficient condition changes which orbits a test must contain. We work over a fixed dyadic field in Theorem~\ref{th:sharp} and make no assertion of supercuspidal sharpness there.
+
+The cyclic algebras below are related to Volkov's description of tame Weil representations \cite{Volkov}. Xu \cite{Xu} exhibits unbounded indices for transfers and normalized Langlands parameters. Our geometric prescription concerns the actual local first cohomology of one Jacobian, including control at the other primes. No global rational matrix model of the full Galois action is required.
+
+Sections~\ref{s:tame}--\ref{s:sharp} prove Theorems~A--C independently of the later comparisons. Section~\ref{s:transfer} isolates a second application of semilinear descent to Xu's conjecture. Section~\ref{s:geometry} examines its geometric inputs. Section~\ref{s:global} reconstructs pure local data over number fields. Section~\ref{s:analytic} separates the resulting compatibility statements from the analytic hypotheses needed to study zeros. The appendices address finite truncations, tests for a spectral comparison, and the precise scope of the Lean checks.

@@ -1,0 +1,8 @@
+'ArithmeticStrip.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.shifted_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.artin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticStrip.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

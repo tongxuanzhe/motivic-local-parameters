@@ -1,0 +1,5 @@
+'RegularRestriction.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularRestriction.homDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularRestriction.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularRestriction.weighted_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularRestriction.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]

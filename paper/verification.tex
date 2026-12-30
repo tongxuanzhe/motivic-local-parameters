@@ -1,0 +1,38 @@
+\section{Formal proofs and independent computations}\label{s:checks}
+
+\subsection{What the Lean statements prove}
+The final five pages reproduce the two core Lean~4 modules, their two audit modules, and the axiom lists for the named declarations. The source files, with their exact Unicode symbols, are in the \gitpath{formal}{formal} directory of the accompanying repository. The numerical identifiers in the original code comments refer to working notes. The correspondence with this paper is as follows.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \gitpath{formal/LocalIndex.lean}{LocalIndex.lean} implements the matrix of $(B\sigma)^k$ with the residual $\sigma^k$ omitted. The structure \texttt{InvariantOrder} assumes additivity on nonzero products and invariance under $\sigma$. The declaration \texttt{iterate\_det\_order} proves \eqref{eq:det} (note 13642), including nonvanishing. The lemmas \texttt{scalar\_wrap} and \texttt{valuation\_one} prove the scalar specialization.
+\item In \texttt{restriction} the Lean variable \texttt{d} denotes $d'$ in \eqref{eq:rest} (note 13660). The assumed return valuation is the first equality multiplied by $hd'=d$ in the paper's notation. Using $|\iota|=rh$ and $\gcd(d',c_0)=1$, the code proves $d'/\gcd(d',f)\mid r$. The actual Jacobi valuation and the identification of $h$ and $t$ are inputs to this calculation.
+\item \gitpath{formal/TwistSeparation.lean}{TwistSeparation.lean} treats \eqref{eq:two} (note 13654) over an arbitrary field. The declarations \texttt{rotation\_coeff} and \texttt{first\_product} compute the relevant coefficients. Strong induction in \texttt{rotation\_unique} gives equality, and \texttt{two\_probes} supplies the cancellation. No assertion about the construction of the Artin tests is required by these polynomial lemmas.
+\end{enumerate}
+
+The four files were compiled in sequence with Lean 4.34.1 and the pinned Mathlib dependencies. The two \texttt{\#print axioms} reports were compared line by line with the recorded outputs. The only axioms reported are propositional extensionality, classical choice and quotient soundness, with some declarations using fewer. These checks do not formalize the geometric constructions, all of Theorems~A--C, or the conditional comparisons of Sections~\ref{s:transfer}--\ref{s:analytic}.
+
+The supplement contains 98 further Lean files. The declaration \texttt{ClassFibre.selector} verifies the abstract fixed-coset calculation of \eqref{eq:class}, given the group and order hypotheses. The modules \texttt{RegularRestriction} and \texttt{ClassMoment} treat the finite sums and the Fourier separation in Appendix~\ref{s:finite}. The local field realization and analytic comparisons remain mathematical arguments. Other files depend on specific external libraries \cite{OAI,GLn}. A local statement interface used by \texttt{PhasePoint} contains placeholder dependencies. The dependency closures of \texttt{Calibration}, \texttt{extract} and the library application reach respectively 72, 78 and 83 declarations directly using \texttt{sorryAx}. These counts concern that interface. They do not audit a separate proof implementation. Precise revisions and the scope of the recorded builds are given in the research supplement.
+
+\subsection{Reproducing the examples}
+The first calculation avoids Gauss sums. In
+$(\Z/p^2\Z)[X]/(f)$ with $f$ monic and irreducible modulo $p$, the $q$th power of any lift of a residue class is its Teichmüller lift modulo $p^2$. Indeed a change by a multiple of $p$ disappears after taking the $q$th power by the binomial formula. The program checks reduction and the fixed-point equation, then evaluates \eqref{eq:jac} directly. The recorded 21 cases cover primes $2,3,5,7,11,13$. For $(p,n)=(5,2)$ we have $b=3$, and \eqref{eq:jacunit} gives $\beta_j\equiv5\bmod25$. This example detects the sign from $y(y-1)$.
+
+The second calculation uses no character sum. Over $\F_{2^u}$, the equation $y^2+y=z$ has two solutions exactly when $\Tr(z)=0$. For $e=\gcd(m,2^u-1)$ each nonzero $m$th power has $e$ preimages. Including infinity and the two points over zero gives
+\[
+ \#C_m(\F_{2^u})=3+2e\,\#\{z\in(\F_{2^u}^{\times})^m:\Tr(z)=0\}.
+\]
+The primitive trace is $\#C_{m/7}-\#C_m$ by subtraction of the quotient curve. At $u=d$ its negative divided by $d$ is the middle coefficient in the first line of \eqref{eq:explicit}. The second coefficient follows independently from the quadratic recurrence there.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $u$ & $\#C_{m/7}$ & $\#C_m$ & primitive trace & middle coefficients\\
+\midrule
+7 & 3 & 9 & 3 & 6 & $-2,\ +5$\\
+49 & 21 & $2\,102\,145$ & $2\,080\,641$ & $21\,504$ & $-1024,\ -2795$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program also compares 220 nontrivial residual-orbit and base-change cases, using $1\le a\le4$, both primitive orbits, and the residue degrees listed in the code. These are finite checks on signs, valuations and multiplicities. The proofs for arbitrary exponents are in Sections~\ref{s:tame} and \ref{s:sharp}.
+
+\heading{Availability and preparation}
+The \href{https://github.com/tongxuanzhe/motivic-local-parameters}{companion repository} contains the article source, the two calculation scripts and their output, the formal sources, and a record of the verification boundaries. The manuscript and accompanying code were prepared with AI assistance in research, derivation, drafting and checking. This is an unrefereed preprint.

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.olean
+*.olean.*
+*.ilean
+formal/.lake/
+formal/lake-manifest.json
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.toc
+paper/*.xdv
+paper/main.pdf
+.DS_Store
+Thumbs.db

@@ -1,0 +1,116 @@
+\section{Finite tests for a proposed spectral comparison}\label{s:finite}
+The following criteria isolate some of the data needed for a comparison of the kind in \eqref{eq:spec}. They concern finite representations, discrete spectra and finite weight lists. They do not construct a space realizing the hypotheses.
+
+\subsection{Multiplicity bounds and Fourier separation}
+Let $D\subset G$ be finite groups. Let $Z_{t,b,\tau}$ be pairwise inequivalent simple modules of a compact group of dimensions $(b+1)\dim\tau$, indexed by finite sets of phases $t$, nonnegative integers $b$, and $\tau\in\operatorname{Irr}(D)$. A typical source is a degree character times $\tau$ times $\operatorname{Sym}^b(\C^2)$ on a group mapping onto $D\times\mathrm{SU}(2)$. Distinct phases must be distinguishable on the kernel of this map. If a degree-$f$ element lies in the kernel, it suffices that the $t^f$ be distinct. Ratios of phases of finite order can first be absorbed by enlarging the finite cyclic quotient.
+
+Let $a_{t,b,\tau}$ be their multiplicities in a representation of dimension $n$, and $c_{t,b,\tau}$ the multiplicities in a reference decomposition of full dimension $n$. Write
+\[
+        A_{t,b,\pi}=\sum_\tau a_{t,b,\tau}
+                            \langle\chi_\tau,\chi_{\pi|_D}\rangle_D
+\]
+and define $C_{t,b,\pi}$ with $c$ in place of $a$. Suppose $A_{t,b,\pi}\ge C_{t,b,\pi}$ for every $\pi\in\operatorname{Irr}(G)$. Since $\mathrm{reg}_G|_D=[G:D]\mathrm{reg}_D$,
+\[
+ \begin{aligned}
+ [G:D]n &\ge [G:D]\sum_{t,b,\tau}(b+1)a_{t,b,\tau}\dim\tau\\
+        &=\sum_{t,b}(b+1)A_{t,b,\mathrm{reg}_G}\\
+        &\ge\sum_{t,b}(b+1)C_{t,b,\mathrm{reg}_G}=[G:D]n .
+ \end{aligned}
+\]
+Equality excludes additional summands and forces every individual inequality to be an equality, since every irreducible has positive weight in the regular character. This still allows two different $D$-classes to fuse in $G$.
+
+Here is a sufficient extra family of equalities to resolve the ambiguity. Keep $D,I,F,e,b_j$ from \eqref{eq:class}, set $f=|D/I|$ and $N=\lcm_{1\le j\le f}(e b_j)$. For fixed $t,b$ put $H(u)=\sum_\tau(a_{t,b,\tau}-c_{t,b,\tau})\chi_\tau(u)$. On the fibre product $D\times_{C_f}C_N$ use the inflation of each $P_h$ in \eqref{eq:class} for $1\le j\le f$, $h\in F^j I$. Let $\xi$ generate $C_N$. Suppose the equalities just obtained are available for these tests with every unramified rotation, giving
+\[
+       \sum_{r\bmod N}z^{-r}
+          \sum_{u\in F^r I} H(u)\overline{\chi_{P_h}(u,\xi^r)}=0
+                       \qquad (z^N=1).
+\]
+Multiply by $z^j$, sum over $z$ and divide by $N$. Only $r=j\bmod N$ remains. By \eqref{eq:class} the result is $H(h)$ times a strictly positive number. Taking $j=f$ includes all inertia classes using a positive degree. Consequently $H=0$ and all multiplicities agree. The requirement of the extra rotations is substantive.
+
+\subsection{A uniqueness test for discrete spectral data}
+Let two systems $i=1,2$ have locally finite real spectra with nonnegative masses $a_i(t)$ satisfying $\sum_t a_i(t)/(1+t^2)<\infty$. Write $\rho_t=1/2+it$. Suppose for $\Re s>1$ they satisfy
+\begin{equation}\label{eq:specdiff}
+\begin{aligned}
+ \sum_t a_i(t)\left(\frac1{s-\rho_t}-\frac1{2-\rho_t}\right)
+   &=m_i\left(\frac1s+\frac1{s-1}-\frac32\right)\\
+   &\quad+\int_{(0,\infty)}(e^{-2x}-e^{-sx})\,d\kappa_i(x),
+\end{aligned}
+\end{equation}
+where the indicated integrals converge. Write $\Delta=\kappa_1-\kappa_2$ and assume that for some $0\le\beta<1/2$,
+\[
+              \int_{(0,\infty)} x e^{-\sigma x}\,d|\Delta|(x)<\infty
+                                  \qquad(\sigma>\beta).
+\]
+Then $m_1=m_2$, $a_1(t)=a_2(t)$ for all $t$, and $\kappa_1=\kappa_2$ on $(0,\infty)$.
+
+Indeed the difference of the integrals is holomorphic on $\Re s>\beta$ by local domination, using the first-order zero of the integrand at the origin. The left sides extend meromorphically by normal convergence away from their discrete poles. Comparing residues first at $1$ and then at $\rho_t$ proves both numerical equalities. Differentiate the remaining identity and fix $\sigma>1$. The Fourier transform of the finite measure $x e^{-\sigma x}d\Delta$ vanishes at every real frequency. Fourier uniqueness gives the assertion. If constants $c_i$ also satisfy a common normalization of the form
+\[
+ \sum_t\frac{3(a_i(t)-d a_0(t))}{|2-\rho_t|^2}
+ =3(m_i-d)+c_i+2\int e^{-2x}\big(d-\Re b_i(x)\big)\,d\mu(x)
+\]
+with common $d,a_0,\mu$, $d\kappa_i=b_i\,d\mu$ and finite terms, subtraction gives $c_1=c_2$.
+
+For example, for atoms at $k\log p$ with weights bounded by $O(\log p)$, equal first powers and second-power discrepancies $O((\log p)/p)$ away from finitely many primes suffice for the atomic bound with $\beta=1/3$. The sums are dominated for $\sigma>1/3$ by multiples of
+$\sum_p(\log p)^2(p^{-1-2\sigma}+p^{-3\sigma})$. One must check the continuous part separately. A continuous spectral measure would also invalidate the step comparing individual residues.
+
+\heading{Recovering degree zero by recurrence}
+Suppose in addition one has a closed subgroup $\mathcal L\subset\Z\times H$ with $H$ compact metrizable, projecting onto $\Z$, and on each positive layer a positive measure of full support there. For continuous characters of finite-dimensional representations write
+\[
+ f_j(u)=\left|\chi_U(u)-\sum_{t,b}t^j\chi_{B_{t,b}}(u)\right|^2,
+                                  \qquad |t|=1 .
+\]
+If its integral vanishes on every positive layer, then $f_0(h)=0$ whenever $(0,h)\in\mathcal L$. Continuity and positivity imply pointwise vanishing on each layer. Choose $(1,u_0)\in\mathcal L$. By compactness take positive integers $j_\nu\to\infty$ with $(u_0,(t)_t)^{j_\nu}\to(1,(1)_t)$, using differences of widely separated terms of a convergent subsequence of powers. Apply the equality at $(0,h)(1,u_0)^{j_\nu}$ and pass to the limit. To infer the integral equality from \eqref{eq:specdiff}, every term in the expanded square must be realized on the same joint space on its respective side.
+
+\subsection{A local conductor average}
+For a Weil--Deligne representation $Q$ of rank $d$ let $a_p(Q)$ denote its full conductor exponent. A length-$(b+1)$ block with finite Weil part $R$ and an unramified phase has exponent
+\[
+                     (b+1)a_p(R)+b\dim R^{I_p}.
+\]
+The first term is the Weil conductor and the second is the contribution of the $b$ copies outside the kernel. Let $\mathcal C_m$ be all characters of the real cyclotomic group $(\Z/p^m)^\times/\{\pm1\}$, regarded locally, and put $n_m=|\mathcal C_m|$. Then
+\begin{equation}\label{eq:condaverage}
+ a_p(Q)+\frac1{n_m}\sum_{\chi\in\mathcal C_m}
+                \big(d\,a_p(\chi)-a_p(Q\otimes\chi)\big)
+                   =a_p(Q)+O_{Q,p}(n_m^{-1}).
+\end{equation}
+To prove this, take a ramification break beyond which the finite Weil action is trivial. A character with larger last break acts nontrivially by scalars on a deeper subgroup. Up to that last break the tensor has no invariants, and above it the tensor is trivial on the ramification filtration. Its monodromy correction vanishes. Integrating the codimensions gives exactly $d\,a_p(\chi)$. The other characters factor through a single fixed finite quotient, so their total contribution is bounded. At $p=2$ the group has order $2^{m-2}$ for $m\ge3$. Identifying a spectral normalization with the left side of \eqref{eq:condaverage} would require a separate trace comparison.
+
+\subsection{Two adjacent powers and a weight list}
+At an archimedean place the following finite test is useful under a majorization bound. Write the true decreasing integral weight list as $y_1,\ldots,y_D$ with $|y_i|\le B$, $D\ge1$. Suppose that on a probability space we have measurable integer multiplicities $n_v(k)\ge0$ of total at most $D$. When all $D$ entries occur, assume their decreasing list $x$ is majorized by $y$. This means the prefix sums of $y-x$ are nonnegative and its total is zero. These assumptions and the scalar comparison below are the external input.
+
+For $j\ge0$ set
+\[
+ b_j(k)=\binom{2j}{j+k}\big/\binom{2j}{j},\qquad
+ A_j=\int\sum_k b_j(k)n_v(k)\,d\nu(v),
+\]
+using zero for out-of-range coefficients. They arise from $(2+z+z^{-1})^j=z^{-j}(1+z)^{2j}$, as in ordinary cohomology of powers of a CM elliptic curve after normalization. Put $\delta=1/(2D)$, $\lambda=1+\delta$, take $n\ge16D(B+1)^2$ and define
+\[
+ w(k)=(1+\lambda n)b_n(k)-\lambda n b_{n-1}(k)
+                  =b_n(k)(1+\lambda k^2/n).
+\]
+The equality uses $b_{n-1}(k)=(1-k^2/n^2)b_n(k)$ on the support. We claim that
+\begin{equation}\label{eq:twohodge}
+           (1+\lambda n)A_n-\lambda n A_{n-1}\ge\sum_i w(y_i)
+\end{equation}
+forces the entire list to equal $y$ almost everywhere.
+
+For $0\le k\le n$ put $u_k=\delta-\lambda k(k+1)/n$. The ratio $b_n(k+1)/b_n(k)=(n-k)/(n+k+1)$ gives
+\[
+                w(k+1)-w(k)= b_n(k)\frac{2k+1}{n+k+1}u_k .
+\]
+At $\lambda=1$ this function $w_1$ is nonincreasing on $k\ge0$. Thus $0\le w=\lambda w_1-\delta b_n\le1+\delta$. The second difference at zero is $2\delta/(n+1)$. For $1\le k\le B$ subtraction gives
+\[
+ \begin{aligned}
+ \frac{n+k+1}{b_n(k)}(w(k+1)-2w(k)+w(k-1))
+  &=2\delta-\frac{6\lambda k^2}{n}
+                    -\frac{2k(2k-1)}{n-k+1}u_{k-1}\\
+  &\ge2\delta-\frac{(6\lambda+8\delta)B^2}{n}>0 .
+ \end{aligned}
+\]
+Here $n-k+1\ge n/2$ and $6\lambda+8\delta\le13$. Evenness implies $w(k)\ge1$ on $[-B,B]$.
+
+Fewer than $D$ terms yield at most $(D-1)(1+\delta)<D\le\sum_i w(y_i)$. At full rank majorization puts all $x_i$ in the same interval. For $B>0$ choose $\alpha>0$ small enough that $w(k)-\alpha k^2$ has convex piecewise-linear interpolation on that interval. The convex majorization inequality, obtained by writing the interpolation as an affine function plus nonnegative multiples of $(x-c)_+$, gives
+\[
+ \sum_i(w(y_i)-w(x_i))\ge\alpha\sum_i(y_i^2-x_i^2)
+                           \ge\alpha\sum_i(y_i-x_i)^2 .
+\]
+For the first inequality each sum of positive parts is a maximum of prefix sums after subtracting $c$ from each entry. For the second, sum $\sum_i x_i(y_i-x_i)$ by parts using the decreasing $x_i$ and the prefix inequalities. If $B=0$ full rank already implies equality. Integrating shows that \eqref{eq:twohodge} forces equality pointwise almost everywhere. The signed comparison in that equation cannot be deduced by subtracting two upper bounds.
